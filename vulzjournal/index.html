@@ -8,9 +8,10 @@
   <link rel="icon" href="../img/vulzjournal.png">
   <style>@view-transition { navigation: auto; }</style>
   <link rel="stylesheet" href="../stile.css">
+  <script src="../pagina.js" defer></script>
 </head>
 <body>
-  <header class="barra largo"><a class="marchio logo" href="../" aria-label="VulzHub, torna alla home">Vulz<b>hub</b></a></header>
+  <header class="barra largo"><a class="marchio logo" href="../" aria-label="VulzHub, torna alla home">Vulz<b>hub</b></a><img class="mano" src="../img/vulzhub.png" width="320" height="320" alt=""></header>
   <div class="pagina journal">
   <main class="largo">
     <div class="testata">
@@ -20,20 +21,50 @@
         <p class="sotto">Dalla prima stesura al libro da stampare.</p>
       </div>
     </div>
+
+    <div class="mockup sopra">
+      <div class="finestra">
+        <div class="schermo">
+          <img src="../img/journal/scrittura.png" data-schermata="scrittura" width="1364" height="851" alt="La finestra di VulzJournal con «L'Albatros» di Baudelaire aperta e le raccolte a sinistra">
+          <img src="../img/journal/versioni.png" data-schermata="versioni" width="1364" height="851" alt="La cronologia delle versioni di una poesia, con l'anteprima della seconda stesura" hidden>
+          <img src="../img/journal/note.png" data-schermata="note" width="1364" height="851" alt="Una nota dell'autore che apre il libro, prima delle raccolte" hidden>
+          <img src="../img/journal/ricerca.png" data-schermata="ricerca" width="1364" height="851" alt="La ricerca della parola «mer», con le poesie trovate in ogni raccolta" hidden>
+          <img src="../img/journal/cestino.png" data-schermata="cestino" width="1364" height="851" alt="Il cestino, con il pulsante per ripristinare un testo eliminato" hidden>
+          <img src="../img/journal/chiaro.png" data-schermata="chiaro" width="1364" height="851" alt="La stessa finestra con il tema chiaro" hidden>
+          <img src="../img/journal/esporta.png" data-schermata="esporta" width="1364" height="851" alt="La finestra per esportare il libro in PDF o in Word, con la scelta del carattere" hidden>
+          <img src="../img/journal/libro.png" data-schermata="libro" width="1364" height="851" alt="Due pagine affiancate del libro esportato, con «L'Albatros» e «Correspondances»" hidden>
+          <button type="button" class="punto" data-mostra="note" tabindex="-1" aria-hidden="true" style="left:1.03%;top:23.97%;width:19.65%;height:4.00%"></button>
+          <button type="button" class="punto" data-mostra="ricerca" tabindex="-1" aria-hidden="true" style="left:1.17%;top:18.21%;width:19.65%;height:4.47%"></button>
+          <button type="button" class="punto" data-mostra="cestino" tabindex="-1" aria-hidden="true" style="left:1.76%;top:90.25%;width:2.35%;height:4.00%"></button>
+          <button type="button" class="punto" data-mostra="versioni" tabindex="-1" aria-hidden="true" style="left:76.69%;top:14.81%;width:21.85%;height:23.50%"></button>
+          <button type="button" class="punto" data-mostra="esporta" tabindex="-1" aria-hidden="true" style="left:85.19%;top:4.70%;width:2.20%;height:3.76%"></button>
+          <button type="button" class="punto" data-mostra="chiaro" tabindex="-1" aria-hidden="true" style="left:94.13%;top:4.70%;width:4.69%;height:3.76%"></button>
+        </div>
+      </div>
+      <div class="voci">
+        <button type="button" data-mostra="scrittura" aria-pressed="true"><strong>Scrittura</strong><span>Le raccolte a sinistra, la poesia al centro, i commenti sotto. Nient'altro.</span></button>
+        <button type="button" data-mostra="versioni" aria-pressed="false"><strong>Storico delle versioni</strong><span>Di ogni poesia puoi rileggere e ripristinare le stesure precedenti.</span></button>
+        <button type="button" data-mostra="note" aria-pressed="false"><strong>Note dell'autore</strong><span>Prefazioni e pagine di commento, prima o in mezzo alle raccolte.</span></button>
+        <button type="button" data-mostra="ricerca" aria-pressed="false"><strong>Ricerca</strong><span>Una parola trova le poesie che la contengono, nel titolo, nel testo o nei commenti.</span></button>
+        <button type="button" data-mostra="cestino" aria-pressed="false"><strong>Cestino</strong><span>Quello che elimini resta lì, e si recupera con un clic.</span></button>
+        <button type="button" data-mostra="chiaro" aria-pressed="false"><strong>Tema chiaro e scuro</strong><span>Si cambia con un clic, e l'app ricorda la scelta.</span></button>
+        <button type="button" data-mostra="esporta" aria-pressed="false"><strong>Esportazione</strong><span>In PDF o in Word, con sette caratteri tra cui scegliere per il PDF.</span></button>
+        <button type="button" data-mostra="libro" aria-pressed="false"><strong>Libro in A5</strong><span>Frontespizio, raccolte, note e indice: pronto da stampare e rilegare.</span></button>
+      </div>
+    </div>
+    <p class="nota">Nelle immagini, poesie di Gabriele D'Annunzio, Charles Baudelaire e Stéphane Mallarmé, di pubblico dominio.</p>
+
+    <h2>Per Windows</h2>
     <ul class="download">
       <li><span class="pulsante attesa">Windows<small>🚧 Work in progress</small></span></li>
     </ul>
     <p class="nota">Per Windows a 64 bit. Non serve installare altro.</p>
 
-    <h2>Cosa fa</h2>
+    <h2>E poi</h2>
     <ul>
       <li><strong>Più libri separati:</strong> ognuno con le sue raccolte, le sue poesie e, se vuoi, un obiettivo da raggiungere.</li>
-      <li><strong>Storico delle versioni:</strong> di ogni poesia puoi rileggere e ripristinare le stesure precedenti.</li>
-      <li><strong>Note dell'autore:</strong> prefazioni e pagine di commento, prima o in mezzo alle raccolte.</li>
       <li><strong>Importazione da Word:</strong> le poesie già scritte entrano da un documento.</li>
-      <li><strong>Libro in A5:</strong> in Word oppure in PDF, da stampare e rilegare, con il carattere che scegli al momento.</li>
-      <li><strong>Niente va perso:</strong> c'è un cestino da cui si recupera tutto, e le copie di sicurezza sono automatiche.</li>
-      <li><strong>Tema chiaro e scuro.</strong></li>
+      <li><strong>Copie di sicurezza:</strong> l'app le fa da sola.</li>
     </ul>
 
     <h2>Come si installa</h2>

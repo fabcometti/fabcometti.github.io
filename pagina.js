@@ -1,5 +1,5 @@
-// Pagina di un'app: scelta Desktop/Mobile e mockup con le schermate a carosello.
-const PAUSA = 5000;
+// Pagina di un'app: scelta Desktop/Mobile (se c'è) e mockup con le schermate a carosello.
+const PAUSA = 3000;
 const radice = document.documentElement;
 const pocoMovimento = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -41,12 +41,12 @@ function avanti(mockup) {
   mostra(mockup, voci[(attuale + 1) % voci.length].dataset.mostra, true);
 }
 
-// Ogni 5 secondi scorre il mockup visibile, finché qualcuno non sceglie una schermata
+// Ogni 3 secondi scorre il mockup visibile, finché qualcuno non sceglie una schermata
 let carosello;
 function avviaCarosello() {
   clearInterval(carosello);
   carosello = setInterval(() => {
-    const mockup = document.querySelector(`#vista-${radice.dataset.vista} .mockup`);
+    const mockup = [...document.querySelectorAll('.mockup')].find(uno => uno.offsetParent);
     if (mockup && !mockup.dataset.fermo && !document.hidden) avanti(mockup);
   }, PAUSA);
 }
@@ -74,4 +74,5 @@ for (const pulsante of document.querySelectorAll('.scelta button')) {
     history.replaceState(null, '', '#' + pulsante.dataset.vista);
   });
 }
-scegliVista(radice.dataset.vista);
+if (radice.dataset.vista) scegliVista(radice.dataset.vista);
+else avviaCarosello();
