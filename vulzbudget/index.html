@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VulzBudget - VulzHub</title>
+  <meta name="description" content="VulzBudget tiene insieme conti, spese, budget e obiettivi, su PC e telefono.">
+  <link rel="icon" href="../img/vulzbudget.png">
+  <style>@view-transition { navigation: auto; }</style>
+  <link rel="stylesheet" href="../stile.css">
+  <script>
+    // Prima che la pagina si veda: sezione Mobile da telefono o tablet, Desktop dal PC. Un indirizzo con #desktop o #mobile vince.
+    (function () {
+      var chiesta = location.hash.slice(1);
+      var mobile = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent)
+        || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1); // iPad recenti
+      document.documentElement.dataset.vista = chiesta === 'desktop' || chiesta === 'mobile' ? chiesta : (mobile ? 'mobile' : 'desktop');
+    })();
+  </script>
+  <script src="../pagina.js" defer></script>
+</head>
+<body>
+  <header class="barra largo"><a class="marchio logo" href="../" aria-label="VulzHub, torna alla home">Vulz<b>hub</b></a></header>
+  <div class="pagina budget">
+  <main class="largo">
+    <div class="testata">
+      <img class="icona" src="../img/vulzbudget.png" alt="">
+      <div>
+        <h1 class="marchio">Vulz<b>Budget</b></h1>
+        <p class="sotto">Quanto hai, quanto spendi e quanto ti resta fino a fine mese.</p>
+      </div>
+    </div>
+
+    <div class="scelta" role="group" aria-label="Versione dell'app">
+      <button type="button" data-vista="desktop">Desktop</button>
+      <button type="button" data-vista="mobile">Mobile</button>
+    </div>
+
+    <section class="vista" id="vista-desktop" aria-label="Desktop">
+      <div class="mockup">
+        <div class="finestra">
+          <div class="titolo-finestra" aria-hidden="true">VulzBudget<i></i></div>
+          <div class="schermo">
+          <img src="../img/budget/d-dashboard.png" data-schermata="dashboard" width="1920" height="1009" alt="La Dashboard sul PC: indicatore delle entrate, torta delle spese del mese e saldi dei conti">
+          <img src="../img/budget/d-movimenti.png" data-schermata="movimenti" width="1920" height="1009" alt="I movimenti di dicembre sul PC, raggruppati per giorno" hidden>
+          <img src="../img/budget/d-pianificati.png" data-schermata="pianificati" width="1920" height="1009" alt="I pianificati sul PC, con il grafico del saldo previsto a fine mese" hidden>
+          <img src="../img/budget/d-budget.png" data-schermata="budget" width="1920" height="1009" alt="I budget del mese sul PC, con le barre di avanzamento" hidden>
+          <img src="../img/budget/d-obiettivi.png" data-schermata="obiettivi" width="1920" height="1009" alt="Gli obiettivi di risparmio sul PC" hidden>
+          <img src="../img/budget/d-torta.png" data-schermata="torta" width="1920" height="1009" alt="Il report per categoria sul PC, con il grafico a torta" hidden>
+          <img src="../img/budget/d-flussi.png" data-schermata="flussi" width="1920" height="1009" alt="Il report Flussi sul PC: i nastri vanno dalle entrate alle spese e ai risparmi" hidden>
+          <button type="button" class="punto" data-mostra="dashboard" tabindex="-1" aria-hidden="true" style="left:.8%;top:14.87%;width:11.3%;height:3.2%"></button>
+          <button type="button" class="punto" data-mostra="movimenti" tabindex="-1" aria-hidden="true" style="left:.8%;top:18.24%;width:11.3%;height:3.2%"></button>
+          <button type="button" class="punto" data-mostra="pianificati" tabindex="-1" aria-hidden="true" style="left:.8%;top:21.61%;width:11.3%;height:3.2%"></button>
+          <button type="button" class="punto" data-mostra="budget" tabindex="-1" aria-hidden="true" style="left:.8%;top:24.98%;width:11.3%;height:3.2%"></button>
+          <button type="button" class="punto" data-mostra="obiettivi" tabindex="-1" aria-hidden="true" style="left:.8%;top:28.34%;width:11.3%;height:3.2%"></button>
+          <button type="button" class="punto" data-mostra="torta" tabindex="-1" aria-hidden="true" style="left:.8%;top:31.71%;width:11.3%;height:3.2%"></button>
+          </div>
+        </div>
+        <div class="voci">
+        <button type="button" data-mostra="dashboard" aria-pressed="true"><strong>Dashboard</strong><span>Quanto resta delle entrate, dove vanno i soldi e il saldo di ogni conto.</span></button>
+        <button type="button" data-mostra="movimenti" aria-pressed="false"><strong>Movimenti</strong><span>Entrate, uscite e trasferimenti, giorno per giorno, con il saldo sempre aggiornato.</span></button>
+        <button type="button" data-mostra="pianificati" aria-pressed="false"><strong>Pianificati</strong><span>Affitto, stipendio e bollette già in calendario, e il saldo previsto a fine mese.</span></button>
+        <button type="button" data-mostra="budget" aria-pressed="false"><strong>Budget</strong><span>Un tetto per ogni tipo di spesa, e quanto puoi ancora spendere al giorno.</span></button>
+        <button type="button" data-mostra="obiettivi" aria-pressed="false"><strong>Obiettivi</strong><span>Una meta, un conto dedicato e quanto mettere da parte ogni mese.</span></button>
+        <button type="button" data-mostra="torta" aria-pressed="false"><strong>Spese per categoria</strong><span>Il peso di ogni categoria sulle spese dell'anno, in un grafico a torta.</span></button>
+        <button type="button" data-mostra="flussi" aria-pressed="false"><strong>Flussi</strong><span>La strada delle entrate: quanto va in ogni spesa e quanto resta come risparmio.</span></button>
+        </div>
+      </div>
+      <p class="nota">Il menu nell'immagine funziona: prova a cliccarlo. Giulia e i suoi conti sono inventati.</p>
+
+      <h2>Per Windows</h2>
+      <ul class="download">
+        <li><span class="pulsante attesa">Windows<small>🚧 Work in progress</small></span></li>
+      </ul>
+      <p class="nota">Per Windows 10 (versione 2004) o successivo, a 64 bit.</p>
+    </section>
+
+    <section class="vista" id="vista-mobile" aria-label="Mobile">
+      <div class="mockup affiancato">
+        <div class="telefono">
+          <div class="schermo">
+          <img src="../img/budget/m-dashboard.png" data-schermata="dashboard" width="720" height="1600" alt="La Dashboard sul telefono, con l'indicatore di quanto resta delle entrate">
+          <img src="../img/budget/m-movimenti.png" data-schermata="movimenti" width="720" height="1600" alt="I movimenti di dicembre sul telefono" hidden>
+          <img src="../img/budget/m-pianificati.png" data-schermata="pianificati" width="720" height="1600" alt="I pianificati sul telefono, con il saldo previsto a fine mese" hidden>
+          <img src="../img/budget/m-budget.png" data-schermata="budget" width="720" height="1600" alt="I budget del mese sul telefono" hidden>
+          <img src="../img/budget/m-obiettivi.png" data-schermata="obiettivi" width="720" height="1600" alt="Gli obiettivi di risparmio sul telefono" hidden>
+          <img src="../img/budget/m-torta.png" data-schermata="torta" width="720" height="1600" alt="Le spese del mese per categoria sul telefono, con il grafico a torta" hidden>
+          <img src="../img/budget/m-flussi.png" data-schermata="flussi" width="720" height="1600" alt="Il report Flussi sul telefono" hidden>
+          <button type="button" class="punto" data-mostra="dashboard" tabindex="-1" aria-hidden="true" style="left:0;bottom:0;width:20%;height:8%"></button>
+          <button type="button" class="punto" data-mostra="movimenti" tabindex="-1" aria-hidden="true" style="left:20%;bottom:0;width:20%;height:8%"></button>
+          <button type="button" class="punto" data-mostra="pianificati" tabindex="-1" aria-hidden="true" style="left:40%;bottom:0;width:20%;height:8%"></button>
+          <button type="button" class="punto" data-mostra="flussi" tabindex="-1" aria-hidden="true" style="left:60%;bottom:0;width:20%;height:8%"></button>
+          <button type="button" class="punto" data-mostra="budget" tabindex="-1" aria-hidden="true" style="left:80%;bottom:0;width:20%;height:8%"></button>
+          </div>
+        </div>
+        <div class="voci">
+        <button type="button" data-mostra="dashboard" aria-pressed="true"><strong>Dashboard</strong><span>Quanto resta delle entrate, dove vanno i soldi e il saldo di ogni conto.</span></button>
+        <button type="button" data-mostra="movimenti" aria-pressed="false"><strong>Movimenti</strong><span>Entrate, uscite e trasferimenti, giorno per giorno, con il saldo sempre aggiornato.</span></button>
+        <button type="button" data-mostra="pianificati" aria-pressed="false"><strong>Pianificati</strong><span>Affitto, stipendio e bollette già in calendario, e il saldo previsto a fine mese.</span></button>
+        <button type="button" data-mostra="budget" aria-pressed="false"><strong>Budget</strong><span>Un tetto per ogni tipo di spesa, e quanto puoi ancora spendere al giorno.</span></button>
+        <button type="button" data-mostra="obiettivi" aria-pressed="false"><strong>Obiettivi</strong><span>Una meta, un conto dedicato e quanto mettere da parte ogni mese.</span></button>
+        <button type="button" data-mostra="torta" aria-pressed="false"><strong>Spese per categoria</strong><span>Il peso di ogni categoria sulle spese del mese, in un grafico a torta.</span></button>
+        <button type="button" data-mostra="flussi" aria-pressed="false"><strong>Flussi</strong><span>La strada delle entrate: quanto va in ogni spesa e quanto resta come risparmio.</span></button>
+        </div>
+      </div>
+      <p class="nota">Giulia e i suoi conti sono inventati.</p>
+
+      <h2>Per Android</h2>
+      <ul class="download">
+        <li><span class="pulsante attesa">Android<small>🚧 Work in progress</small></span></li>
+      </ul>
+      <p class="nota">Per telefoni con Android 7 o successivo, a 64 bit.</p>
+      <p>Quando il download sarà pronto:</p>
+      <ol>
+        <li>Apri questa pagina dal telefono e tocca il pulsante per Android.</li>
+        <li>Apri il file scaricato. Android chiede di autorizzare il browser a installare app: succede con tutte le app che non arrivano dal Play Store.</li>
+        <li>Dai l'autorizzazione e tocca «Installa».</li>
+      </ol>
+      <p>Per aggiornare si installa la nuova versione sopra la vecchia: i dati restano. Se usi l'app anche sul PC, aggiorna tutti e due i dispositivi.</p>
+    </section>
+
+    <h2>Su tutti e due</h2>
+    <ul>
+      <li><strong>PC e telefono allineati:</strong> i due dispositivi si scambiano i dati attraverso il tuo Google Drive.</li>
+      <li><strong>Più intestatari:</strong> per esempio i conti personali e quelli cointestati, ognuno con il suo tema.</li>
+      <li><strong>Categorie, tag, negozi e luoghi:</strong> ogni spesa si ritrova come preferisci tu.</li>
+      <li><strong>Wishlist:</strong> gli acquisti a cui stai pensando, con il link per ritrovarli.</li>
+      <li><strong>Importazione da Fast Budget:</strong> i movimenti entrano da un file CSV, con regole che scegli tu.</li>
+    </ul>
+
+    <h2>I tuoi dati</h2>
+    <p>Restano sui tuoi dispositivi. Google Drive è facoltativo e l'app vede solo i file che ha creato lei. I dettagli sono nell'<a href="../privacy.html">informativa sulla privacy</a>.</p>
+  </main>
+  <footer class="largo"><a href="../">Tutte le app</a></footer>
+  </div>
+</body>
+</html>

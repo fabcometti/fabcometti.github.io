@@ -3,16 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VulzBudget</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; line-height: 1.6; }
-  </style>
+  <title>VulzHub</title>
+  <meta name="description" content="VulzHub raccoglie le app Vulz: VulzBudget per le finanze personali e VulzJournal per scrivere libri di poesie.">
+  <link rel="icon" href="img/vulzhub.svg">
+  <style>@view-transition { navigation: auto; }</style>
+  <link rel="stylesheet" href="stile.css">
 </head>
 <body>
-  <h1>VulzBudget</h1>
-  <p>VulzBudget è un'applicazione desktop per Windows, ad uso personale, che tiene monitorati conti e andamento delle finanze.</p>
-  <p>L'applicazione salva i propri backup su Google Drive, nella cartella <em>VulzBudget</em> dell'account dell'utente.
-     Accede solo ai file che crea lei stessa (ambito <code>drive.file</code>).</p>
-  <p><a href="privacy.html">Informativa sulla privacy</a></p>
+  <header class="apertura largo">
+    <div>
+      <h1 class="marchio logo">Vulz<b>hub</b></h1>
+      <p class="sotto">Programmi in italiano, gratuiti e senza pubblicità. I tuoi dati restano tuoi.</p>
+    </div>
+    <figure class="meme">
+      <img src="img/meme.png" width="492" height="500" alt="Kronk, in quattro vignette, si ricorda delle app con aria furba">
+      <span lang="en">Oh right, the apps.</span>
+      <span lang="en">The apps for Vulz.</span>
+      <span lang="en">The apps chosen specially to help Vulz.</span>
+      <span lang="en">Vulz's apps.</span>
+    </figure>
+  </header>
+
+  <main class="app-elenco largo">
+    <section class="app budget">
+      <div class="testata">
+        <img class="icona" src="img/vulzbudget.png" alt="">
+        <div>
+          <h2 class="marchio">Vulz<b>Budget</b></h2>
+          <p class="sotto">Le finanze personali, su PC e telefono</p>
+        </div>
+        <a class="pulsante scopri" href="vulzbudget/" aria-label="Scopri di più su VulzBudget">Scopri di più</a>
+      </div>
+      <p>Tiene insieme conti, spese, budget e obiettivi, e mostra dove vanno i soldi. Se vuoi, salva le copie di sicurezza sul tuo Google Drive.</p>
+      <ul class="download">
+        <li><span class="pulsante attesa">Android<small>🚧 Work in progress</small></span></li>
+        <li><span class="pulsante attesa">Windows<small>🚧 Work in progress</small></span></li>
+      </ul>
+    </section>
+
+    <section class="app journal">
+      <div class="testata">
+        <img class="icona" src="img/vulzjournal.png" alt="">
+        <div>
+          <h2 class="marchio">Vulz<b>Journal</b></h2>
+          <p class="sotto">I tuoi libri di poesie, su PC</p>
+        </div>
+        <a class="pulsante scopri" href="vulzjournal/" aria-label="Scopri di più su VulzJournal">Scopri di più</a>
+      </div>
+      <p>Per scrivere poesie, ordinarle in raccolte e farne un libro in formato A5, pronto da stampare e rilegare.</p>
+      <ul class="download">
+        <li><span class="pulsante attesa">Windows<small>🚧 Work in progress</small></span></li>
+      </ul>
+    </section>
+
+    <section class="app archive">
+      <div class="testata">
+        <div>
+          <h2 class="marchio">Vulz<b>Archive</b></h2>
+          <p class="sotto">I documenti storici, su PC</p>
+        </div>
+      </div>
+      <p>Per catalogare documenti storici in PDF, trascriverli pagina per pagina e raccoglierli in un libro.</p>
+      <span class="arrivo">Coming soon</span>
+    </section>
+
+    <section class="app tracker">
+      <div class="testata">
+        <div>
+          <h2 class="marchio">Vulz<b>Tracker</b></h2>
+          <p class="sotto">La prossima app</p>
+        </div>
+      </div>
+      <p>È ancora tutta da sviluppare: i dettagli arriveranno qui.</p>
+      <span class="arrivo">Coming soon</span>
+    </section>
+  </main>
+  <footer class="largo"><a href="privacy.html">Informativa sulla privacy di VulzBudget</a> <span class="versione">VulzHub 0.1.0</span></footer>
 </body>
 </html>

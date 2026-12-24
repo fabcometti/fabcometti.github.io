@@ -1,0 +1,240 @@
+/* Solo tema scuro. I colori di base sono quelli di VulzHub; ogni app li sostituisce con i suoi. */
+:root {
+  color-scheme: dark;
+  --fondo: #000000; --card: #141414; --bordo: #333333; --testo: #ffffff; --testo2: #b3b3b3;
+  --accento: #f7971d; --su-accento: #000000;
+}
+.budget {
+  --fondo: #0b1620; --card: #132433; --bordo: #23394d; --testo: #e6eef5; --testo2: #9db2c5;
+  --accento: #7fa6c6; --su-accento: #00213a;
+}
+.journal {
+  --fondo: #1e2320; --card: #252b27; --bordo: #363e39; --testo: #e2dfd6; --testo2: #aaa69c;
+  --accento: #8dae98; --su-accento: #16201a;
+}
+.archive {
+  --card: #2d1612; --bordo: #5a2d24; --testo: #f7e6e1; --testo2: #d0aaa0;
+  --accento: #e2725b; --su-accento: #160b09;
+}
+.tracker {
+  --card: #1b1e20; --bordo: #383e42; --testo: #eceeef; --testo2: #a9b0b5;
+  --accento: #4b5359; --su-accento: #ffffff;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #000; color: var(--testo);
+  font: 1.0625rem/1.6 "Segoe UI", system-ui, sans-serif;
+}
+a { color: var(--accento); }
+:focus-visible { outline: 3px solid var(--accento); outline-offset: 3px; }
+h2 { font-size: 1.5rem; line-height: 1.25; margin: 48px 0 12px; }
+p { margin: 0 0 14px; max-width: 66ch; }
+li { margin-bottom: 8px; max-width: 64ch; }
+ul, ol { padding-left: 22px; }
+.largo { width: 100%; max-width: 1120px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.sotto { color: var(--testo2); font-size: 1.1875rem; }
+.nota { color: var(--testo2); font-size: .9375rem; }
+
+/* Logo e titoli delle app: prima parte liscia, seconda nel riquadro */
+.marchio {
+  display: inline-flex; align-items: center; margin: 0; white-space: nowrap; text-decoration: none;
+  font: 700 2rem/1 Arial, Helvetica, sans-serif; letter-spacing: -.045em; color: var(--testo);
+}
+.marchio b {
+  font-weight: inherit; margin-left: .1em; padding: .1em .17em .14em .14em; border-radius: .16em;
+  background: var(--accento); color: var(--su-accento);
+}
+.logo { font-size: 2.5rem; view-transition-name: logo; }
+
+.barra { padding-top: 20px; padding-bottom: 20px; }
+.apertura { display: flex; justify-content: space-between; gap: 40px; padding-top: 20px; padding-bottom: 12px; }
+.apertura .logo { font-size: clamp(2.75rem, 7vw, 4.25rem); }
+.apertura .sotto { margin: 24px 0 0; max-width: 24em; font-size: 1.3125rem; }
+
+/* Meme: le battute sono testo sopra l'immagine */
+.meme { position: relative; flex: none; width: 420px; margin: 0; container-type: inline-size; }
+.meme img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.meme span {
+  position: absolute; width: 47%; text-align: center;
+  font: italic 700 4cqi/1.15 Arial, Helvetica, sans-serif; color: #fff;
+  text-shadow: 0 0 3px #000, 0 0 3px #000, 1px 1px 2px #000, -1px -1px 2px #000;
+}
+.meme span:nth-of-type(odd) { left: 1.2%; }
+.meme span:nth-of-type(even) { right: 1.2%; }
+.meme span:nth-of-type(-n+2) { bottom: 52.5%; }
+.meme span:nth-of-type(n+3) { bottom: 2%; }
+
+.app-elenco { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-top: 20px; padding-bottom: 32px; }
+.app {
+  display: flex; flex-direction: column; align-items: flex-start;
+  background: var(--card); border: 1px solid var(--bordo); border-radius: 16px; padding: 26px; color: var(--testo);
+}
+.app .testata + p { margin-top: 16px; }
+.app .sotto { margin: 8px 0 0; font-size: 1rem; }
+.app .scopri { margin-top: auto; }
+.testata { display: flex; gap: 18px; align-items: center; }
+.icona { width: 64px; height: 64px; flex: none; }
+.arrivo {
+  margin-top: auto; padding: 4px 12px; border: 1px solid var(--accento); border-radius: 8px;
+  font-size: .9375rem; font-weight: 600;
+}
+
+.download { display: flex; flex-wrap: wrap; gap: 12px; margin: 6px 0 20px; padding: 0; list-style: none; }
+.download li { margin: 0; }
+.pulsante {
+  display: block; padding: 10px 18px; border-radius: 12px; text-decoration: none; line-height: 1.35;
+  background: var(--accento); color: var(--su-accento); font-weight: 600;
+}
+.pulsante small { display: block; font-weight: 400; font-size: .875rem; }
+.pulsante.attesa { background: transparent; color: var(--testo2); box-shadow: inset 0 0 0 1px var(--bordo); }
+.pulsante.scopri { background: transparent; color: var(--testo); box-shadow: inset 0 0 0 2px var(--accento); }
+a.pulsante:hover { filter: brightness(1.12); }
+a.pulsante.scopri:hover { background: var(--accento); color: var(--su-accento); filter: none; }
+
+/* Pagina di un'app: occupa tutto lo spazio sotto la barra del logo */
+.pagina { min-height: calc(100vh - 86px); background: var(--fondo); color: var(--testo); }
+.pagina main { padding-top: 44px; padding-bottom: 40px; }
+.pagina .marchio { font-size: clamp(2.25rem, 8vw, 3.5rem); }
+.pagina .testata .sotto { margin: 12px 0 0; }
+.pagina .icona { width: 88px; height: 88px; }
+.pagina .download { margin-top: 28px; }
+.pagina h1:not(.marchio) { font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.2; margin: 0 0 10px; }
+footer { padding-top: 16px; padding-bottom: 40px; color: var(--testo2); font-size: .9375rem; }
+
+.schermate { display: grid; grid-template-columns: repeat(3, minmax(0, 260px)); gap: 24px; margin: 40px 0 0; }
+.schermate figure { margin: 0; }
+.schermate img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--bordo); }
+.schermate figcaption { margin: 8px 0 14px; color: var(--testo2); font-size: .9375rem; }
+
+@media (max-width: 800px) {
+  .apertura { flex-direction: column; gap: 28px; }
+  .meme { width: 100%; max-width: 420px; }
+  .app-elenco { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .largo { padding-left: 18px; padding-right: 18px; }
+  .schermate { grid-template-columns: repeat(3, 72%); overflow-x: auto; }
+  .app { padding: 20px; }
+  .app .marchio { font-size: 1.75rem; }
+  .download, .download li, .app .pulsante { width: 100%; }
+  .icona, .pagina .icona { width: 56px; height: 56px; }
+}
+
+/* Dalla scheda alla pagina: la scheda si espande. Un browser che non lo sa fare apre la pagina e basta.
+   L'attivazione (@view-transition) sta nell'head di ogni pagina: qui dentro a volte arrivava tardi. */
+.app.budget, .pagina.budget { view-transition-name: app-budget; }
+.app.journal, .pagina.journal { view-transition-name: app-journal; }
+.budget h1.marchio, .budget h2.marchio { view-transition-name: titolo-budget; }
+.journal h1.marchio, .journal h2.marchio { view-transition-name: titolo-journal; }
+.app h2.marchio { margin: 0; }
+::view-transition-group(*) { animation-duration: .5s; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+::view-transition-group(app-budget), ::view-transition-group(app-journal) { overflow: clip; border-radius: 16px; }
+::view-transition-old(app-budget), ::view-transition-new(app-budget),
+::view-transition-old(app-journal), ::view-transition-new(app-journal) {
+  height: 100%; object-fit: cover; object-position: top;
+}
+/* La pagina sta sotto, già piena; la scheda svanisce sopra di lei, senza ingrandirsi. */
+::view-transition-new(app-budget), ::view-transition-new(app-journal) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(app-budget), ::view-transition-old(app-journal) {
+  z-index: 1; mix-blend-mode: normal; animation-duration: .2s; object-fit: none; object-position: top left;
+}
+/* L'altra scheda si toglie subito di mezzo e, tornando alla home, ricompare alla fine. */
+::view-transition-old(*):only-child { animation-duration: .12s; }
+::view-transition-new(app-budget):only-child, ::view-transition-new(app-journal):only-child,
+::view-transition-new(titolo-budget):only-child, ::view-transition-new(titolo-journal):only-child {
+  animation: .2s .3s both -ua-view-transition-fade-in;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Scheda della home: tutta la superficie apre la pagina dell'app, tranne i download, che stanno sopra */
+.app { position: relative; }
+.app .testata { width: 100%; }
+.app .scopri { margin: 0 0 0 auto; align-self: flex-start; white-space: nowrap; }
+.app .scopri::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+.app .download a.pulsante { position: relative; z-index: 1; }
+.app .download { margin-top: auto; margin-bottom: 0; }
+.app:has(.scopri) { transition: border-color .2s; }
+.app:has(.scopri):hover { border-color: var(--accento); }
+.app:has(.scopri:hover) .scopri, .app:hover .scopri { background: var(--accento); color: var(--su-accento); }
+.app .testata + p { margin-bottom: 20px; }
+@media (max-width: 1080px) {
+  .app .testata { flex-wrap: wrap; }
+}
+@media (max-width: 800px) {
+  .app .testata { flex-wrap: nowrap; }
+  .app .scopri { display: block; width: auto; }
+}
+@media (max-width: 620px) {
+  /* Sul telefono il pulsante torna in fondo, a tutta larghezza */
+  .app:has(.scopri) { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center; }
+  .app:has(.scopri) .testata { display: contents; }
+  .app:has(.scopri) > *, .app .scopri { grid-column: 1 / -1; }
+  .app .scopri { order: 9; width: 100%; margin-top: 12px; }
+}
+
+/* Pagina di VulzBudget: scelta Desktop/Mobile (senza JavaScript si vedono tutte e due le sezioni) */
+.scelta { display: none; }
+html[data-vista] .scelta { display: inline-flex; gap: 4px; margin: 32px 0 28px; padding: 5px; background: var(--card); border: 1px solid var(--bordo); border-radius: 14px; }
+.scelta button {
+  padding: 9px 26px; border: 0; border-radius: 10px; cursor: pointer;
+  background: transparent; color: var(--testo2); font: inherit; font-weight: 600;
+}
+.scelta button:hover { color: var(--testo); }
+.scelta button[aria-pressed="true"] { background: var(--accento); color: var(--su-accento); }
+html[data-vista="desktop"] #vista-mobile, html[data-vista="mobile"] #vista-desktop { display: none; }
+
+/* Mockup */
+.schermo { position: relative; overflow: hidden; }
+.schermo img { display: block; width: 100%; height: auto; }
+.schermo img[hidden] { display: none; }
+.punto { position: absolute; padding: 0; border: 0; border-radius: 6px; background: transparent; cursor: pointer; }
+.punto:hover { background: rgb(127 166 198 / .18); }
+.finestra {
+  border: 1px solid #33506b; border-radius: 12px; overflow: hidden; background: #0f1d2a;
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / .8), 0 0 140px -30px rgb(83 131 171 / .55);
+}
+.titolo-finestra { position: relative; padding: 7px 14px; color: var(--testo2); font-size: .8125rem; border-bottom: 1px solid var(--bordo); }
+/* I tre comandi della finestra di Windows: riduci, ingrandisci, chiudi */
+.titolo-finestra i {
+  position: absolute; right: 16px; top: 50%; width: 78px; height: 10px; margin-top: -5px;
+  background:
+    linear-gradient(var(--testo2) 0 0) 0 50% / 10px 1px no-repeat,
+    linear-gradient(45deg, transparent 46%, var(--testo2) 46% 54%, transparent 54%) 100% 0 / 10px 10px no-repeat,
+    linear-gradient(-45deg, transparent 46%, var(--testo2) 46% 54%, transparent 54%) 100% 0 / 10px 10px no-repeat;
+}
+.titolo-finestra i::before { content: ""; position: absolute; left: 34px; top: 0; width: 10px; height: 10px; border: 1px solid var(--testo2); }
+.telefono {
+  flex: none; width: 330px; padding: 11px; border-radius: 34px; background: #05090d; border: 2px solid #33506b;
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / .8), 0 0 120px -20px rgb(83 131 171 / .6);
+}
+.telefono .schermo { border-radius: 22px; }
+
+.voci { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 26px; }
+.voci button {
+  padding: 13px 16px; text-align: left; cursor: pointer; border: 1px solid transparent; border-radius: 12px;
+  background: var(--card); color: var(--testo2); font: inherit; font-size: .9375rem; line-height: 1.45;
+}
+.voci strong { display: block; color: var(--testo); font-size: 1.0625rem; }
+.voci button:hover { border-color: var(--bordo); }
+.voci button[aria-pressed="true"] { background: #1c3a54; border-color: var(--accento); color: #c4d6e5; }
+.mockup + .nota { margin-top: 18px; }
+.affiancato { display: flex; gap: 56px; align-items: center; }
+.affiancato .voci { flex: 1; max-width: 520px; margin: 0; grid-template-columns: 1fr; }
+
+@media (max-width: 800px) {
+  .affiancato { flex-direction: column; gap: 24px; }
+  .telefono { width: min(300px, 82vw); }
+  /* Le voci diventano una striscia da scorrere, subito sotto l'immagine */
+  .voci, .affiancato .voci { display: flex; width: 100%; max-width: none; overflow-x: auto; padding-bottom: 8px; flex: none; }
+  .voci button { flex: 0 0 220px; }
+  .scelta { width: 100%; }
+  .scelta button { flex: 1; }
+}
+
+.versione { margin-left: 16px; color: var(--testo2); }
+
+/* Carosello: durante lo scorrimento la schermata che esce sta sopra a quella che entra */
+.schermo img.esce { position: absolute; inset: 0; }
