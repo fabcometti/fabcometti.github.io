@@ -13,8 +13,8 @@ jobs:
   aggiorna:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: bash .github/attivita.sh
+      - uses: actions/checkout@v5
+      - run: gh auth setup-git && bash .github/attivita.sh
         env:
           GH_TOKEN: ${{ secrets.ACTIVITY_TOKEN }}
       # Un push fatto con GITHUB_TOKEN non fa ripartire GitHub Pages: la pubblicazione va chiesta a parte
