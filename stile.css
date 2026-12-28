@@ -117,7 +117,7 @@ footer { padding-top: 16px; padding-bottom: 40px; color: var(--testo2); font-siz
 @media (max-width: 800px) {
   .battuta { flex-direction: column; align-items: center; }
   .meme { width: 100%; max-width: 420px; }
-  .armeria { width: 100%; }
+  .attivita { flex: none; width: 100%; }
   .app-elenco { grid-template-columns: 1fr; }
 }
 @media (max-width: 620px) {
@@ -254,41 +254,33 @@ html[data-vista="desktop"] #vista-mobile, html[data-vista="mobile"] #vista-deskt
 .schermo:has([data-schermata="libro"]:not([hidden])) .punto { display: none; }
 .sopra { margin-top: 32px; }
 
-/* In fondo alla home: il meme e la sua citazione, su una scheda come quelle dell'armeria di StarCraft II (solo CSS) */
+/* In fondo alla home: il meme e il tracker di attività, un quadratino al giorno */
 .battuta { display: flex; gap: 28px; align-items: stretch; padding-top: 28px; padding-bottom: 32px; }
-.armeria {
-  --linea: #5f9ca3; --azzurro: #86c5dc;
-  position: relative; flex: 1; min-width: 0; margin: 0; display: flex; flex-direction: column;
-  font-family: Eurostile, Bahnschrift, "Segoe UI", Roboto, sans-serif;
+.attivita { flex: 1; min-width: 0; }
+.attivita[hidden] { display: none; }
+.attivita h2 { margin: 0; }
+/* I colori delle app, più vivi: quelli delle schede, così in piccolo, si confondono (Budget e Journal) */
+.attivita .budget { --accento: #5b9fd6; }
+.attivita .journal { --accento: #8fd0a4; }
+.attivita .archive { --accento: #d9593f; }
+.griglia {
+  display: grid; grid-template-columns: auto repeat(26, minmax(14px, 1fr)); gap: 3px;
+  width: 100%; margin: 20px 0 0; padding-bottom: 10px; overflow-x: auto;
 }
-.armeria blockquote { flex: 1; display: flex; flex-direction: column; margin: 0; }
-.armeria p { max-width: none; margin: 0; }
-/* I due titoli sono allargati, come il carattere del gioco */
-.armeria .nome, .armeria .ruolo { width: 76%; margin: 0 auto; text-align: center; font-weight: 700; line-height: 1.2; transform: scaleX(1.3); }
-.armeria .nome { padding-bottom: 14px; color: var(--azzurro); font-size: 1.625rem; text-transform: uppercase; text-shadow: 0 0 14px rgb(134 197 220 / .45); }
-.armeria .ruolo { padding: 8px 0 4px; color: #fff; font-size: 1.1875rem; }
-.scheda {
-  position: relative; flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 12px 12px 76px;
-  border: 2px solid var(--linea); border-radius: 5px;
-  background: linear-gradient(200deg, #2a2320, #14272b 38%, #122022 70%, #17303a);
-  box-shadow: 0 0 18px rgb(95 156 163 / .35), inset 0 0 22px rgb(95 156 163 / .18);
+.etichetta {
+  position: sticky; left: 0; z-index: 1; display: flex; align-items: center; padding-right: 5px;
+  background: var(--card); box-shadow: 0 0 0 2px var(--card); color: var(--testo2); font-size: .75rem; line-height: 14px;
 }
-/* Tratti più spessi sulla cornice: agli angoli in alto, al centro in basso */
-.scheda::before, .scheda::after, .riquadro::before, .riquadro::after { content: ""; position: absolute; height: 4px; }
-.scheda::before { inset: -4px -2px auto; background: linear-gradient(90deg, #9fd3d8 0 18%, transparent 18% 82%, #9fd3d8 82%); border-radius: 4px 4px 0 0; }
-.scheda::after { inset: auto 27% -4px; background: var(--linea); }
-.riquadro {
-  position: relative; flex: 1; padding: 20px 22px; border: 1px solid rgb(95 156 163 / .7);
-  background: linear-gradient(200deg, #1c1613, #0a0f0f 45%, #070c0d); color: #e4eaea; font-size: 1.375rem; line-height: 1.4;
-}
-.riquadro::before { inset: -3px -1px auto; background: linear-gradient(90deg, var(--linea) 0 25%, transparent 25% 75%, var(--linea) 75%); }
-.riquadro::after { inset: auto 21% -4px; background: rgb(95 156 163 / .7); }
-.armeria figcaption { position: absolute; left: 36px; right: 36px; bottom: 24px; color: var(--azzurro); font-size: 1.25rem; line-height: 1.4; }
-@media (max-width: 620px) {
-  .armeria .nome { font-size: 1.375rem; }
-  .riquadro { font-size: 1.1875rem; padding: 18px; }
-  .armeria figcaption { left: 32px; }
-}
+.etichetta.mese { position: static; z-index: 0; width: 0; box-shadow: none; padding: 0; white-space: nowrap; }
+/* Più programmi nello stesso giorno si dividono il quadratino */
+.giorno { display: flex; gap: 1px; aspect-ratio: 1; border-radius: 3px; overflow: hidden; background: #262626; }
+.giorno:hover { outline: 2px solid var(--testo); outline-offset: -2px; }
+.giorno i { flex: 1; background: var(--accento); }
+.attivita .dettaglio { min-height: 1.6em; margin: 0; color: var(--testo2); font-size: .9375rem; }
+.legenda { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: auto 0 0; padding: 16px 0 0; list-style: none; font-size: .9375rem; }
+.legenda li { display: flex; align-items: center; gap: 8px; margin: 0; color: #b3b3b3; }
+.legenda li i { width: 14px; height: 14px; border-radius: 3px; background: var(--accento); }
+.legenda li b { color: #fff; font-weight: 600; }
 @media (max-width: 620px) {
   .mano { width: 52px; height: 52px; }
   .apertura { align-items: flex-start; }
