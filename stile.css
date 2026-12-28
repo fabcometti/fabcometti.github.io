@@ -256,6 +256,7 @@ html[data-vista="desktop"] #vista-mobile, html[data-vista="mobile"] #vista-deskt
 
 /* In fondo alla home: il meme e il tracker di attività, un quadratino al giorno */
 .battuta { display: flex; gap: 28px; align-items: stretch; padding-top: 28px; padding-bottom: 32px; }
+.battuta .meme { align-self: center; }
 .attivita { flex: 1; min-width: 0; }
 .attivita[hidden] { display: none; }
 .attivita h2 { margin: 0; }
@@ -264,12 +265,12 @@ html[data-vista="desktop"] #vista-mobile, html[data-vista="mobile"] #vista-deskt
 .attivita .journal { --accento: #8fd0a4; }
 .attivita .archive { --accento: #d9593f; }
 .griglia {
-  display: grid; grid-template-columns: auto repeat(26, minmax(14px, 1fr)); gap: 3px;
-  width: 100%; margin: 20px 0 0; padding-bottom: 10px; overflow-x: auto;
+  display: grid; grid-template-columns: auto repeat(26, minmax(12px, 1fr)); gap: 3px;
+  width: 100%; margin: 20px 0 0; padding-bottom: 10px; overflow-x: auto; scrollbar-width: thin;
 }
 .etichetta {
   position: sticky; left: 0; z-index: 1; display: flex; align-items: center; padding-right: 5px;
-  background: var(--card); box-shadow: 0 0 0 2px var(--card); color: var(--testo2); font-size: .75rem; line-height: 14px;
+  background: var(--card); box-shadow: 0 0 0 2px var(--card); color: var(--testo2); font-size: .75rem; line-height: 12px;
 }
 .etichetta.mese { position: static; z-index: 0; width: 0; box-shadow: none; padding: 0; white-space: nowrap; }
 /* Più programmi nello stesso giorno si dividono il quadratino */
