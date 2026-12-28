@@ -1,8 +1,8 @@
-/* Solo tema scuro. I colori di base sono quelli di VulzHub; ogni app li sostituisce con i suoi. */
+/* Solo tema scuro. I colori di base sono quelli di VulzSuite; ogni app li sostituisce con i suoi. */
 :root {
   color-scheme: dark;
   --fondo: #000000; --card: #141414; --bordo: #333333; --testo: #ffffff; --testo2: #b3b3b3;
-  --accento: #f7971d; --su-accento: #000000;
+  --accento: #c0c0c0; --su-accento: #000000;
 }
 .budget {
   --fondo: #0b1620; --card: #132433; --bordo: #23394d; --testo: #e6eef5; --testo2: #9db2c5;
@@ -42,14 +42,14 @@ ul, ol { padding-left: 22px; }
   font: 700 2rem/1 Arial, Helvetica, sans-serif; letter-spacing: -.045em; color: var(--testo);
 }
 .marchio b {
-  font-weight: inherit; margin-left: .1em; padding: .1em .17em .14em .14em; border-radius: .16em;
+  font-weight: inherit; margin-left: .18em; padding: .1em .17em .14em .14em; border-radius: .16em;
   background: var(--accento); color: var(--su-accento);
 }
 .logo { font-size: 2.5rem; view-transition-name: logo; }
 
 .barra, .apertura { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
 .barra { padding-top: 20px; padding-bottom: 20px; }
-/* La mano di VulzHub, in alto a destra */
+/* La mano di VulzSuite, in alto a destra */
 .mano { flex: none; width: 64px; height: 64px; border-radius: 50%; view-transition-name: mano; }
 .apertura .mano { width: 128px; height: 128px; }
 .apertura { padding-top: 20px; padding-bottom: 12px; }
@@ -290,4 +290,5 @@ html[data-vista="desktop"] #vista-mobile, html[data-vista="mobile"] #vista-deskt
   .mano { width: 52px; height: 52px; }
   .apertura { align-items: flex-start; }
   .apertura .mano { width: 72px; height: 72px; }
+  .apertura .logo { font-size: min(2.75rem, 12.5vw); }
 }
