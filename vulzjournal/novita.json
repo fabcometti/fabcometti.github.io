@@ -1,0 +1,115 @@
+[
+  {
+    "version": "1.2.1",
+    "date": "2026-12-28",
+    "changes": [
+      {
+        "summary": "Novità delle versioni: cosa è cambiato, versione per versione.",
+        "details": "Si apre con il «?» in alto a destra o con Maiusc+F1. Le versioni vanno dalla più recente alla più vecchia e quella che stai usando ha l'etichetta «in uso». Accanto a una novità, «…» apre la spiegazione e «meno» la richiude."
+      }
+    ]
+  },
+  {
+    "version": "1.2.0",
+    "date": "2026-12-28",
+    "changes": [
+      {
+        "summary": "Backup su Google Drive quando chiudi il programma.",
+        "details": "In «Copie di sicurezza» scegli «Google Drive» e poi «Collega…» per accedere con il tuo account. Da quel momento, alla chiusura, se qualcosa è cambiato una copia dell'archivio va nella cartella VulzJournal/Backup del tuo Drive. Si conservano le ultime 10 copie e l'ultima di ogni giorno per 30 giorni. Se un backup non riesce il programma si chiude lo stesso e te lo dice all'avvio seguente. Vulz Journal vede solo i file che crea lui. Le copie su questo computer restano come prima."
+      },
+      {
+        "summary": "Backup a richiesta e ripristino da Google Drive.",
+        "details": "Nella stessa finestra «Esegui backup ora» carica subito una copia, e dall'elenco si ripristina una copia di Drive, anche fatta da un altro computer. Prima del ripristino lo stato attuale viene salvato in una copia di sicurezza, così puoi tornare indietro."
+      },
+      {
+        "summary": "Il titolo della finestra mostra la versione."
+      },
+      {
+        "summary": "Nuova icona: la mano a V con la piuma."
+      }
+    ]
+  },
+  {
+    "version": "1.1.0",
+    "date": "2026-12-23",
+    "changes": [
+      {
+        "summary": "Più libri nello stesso programma.",
+        "details": "Ogni libro ha le sue raccolte, le sue poesie, il suo cestino e i suoi dati (titolo, sottotitolo, autore). Ricerca, importazione ed esportazione riguardano solo il libro aperto. Si cambia libro, o se ne crea uno nuovo, dal titolo in alto a sinistra; all'avvio si riapre l'ultimo usato."
+      },
+      {
+        "summary": "Poesie e raccolte si spostano da un libro all'altro.",
+        "details": "Con almeno due libri, «Sposta in un altro libro…» è nel menu del tasto destro di una poesia e nel menu «⋯» di una raccolta. Una poesia porta con sé la sua cronologia, una raccolta tutte le sue poesie."
+      },
+      {
+        "summary": "Un libro eliminato si può recuperare.",
+        "details": "Va nel cestino dei libri con tutto il suo contenuto: si ripristina da «Libri nel cestino…», nel menu del titolo del libro. L'ultimo libro rimasto non si può eliminare."
+      },
+      {
+        "summary": "L'obiettivo di poesie completate è facoltativo, e ogni libro ha il suo.",
+        "details": "Si sceglie nei dati del libro, con l'ingranaggio in alto a destra. Senza obiettivo, in alto resta solo il numero delle poesie completate."
+      }
+    ]
+  },
+  {
+    "version": "1.0.1",
+    "date": "2026-12-23",
+    "changes": [
+      {
+        "summary": "Il nome si scrive «Vulz Journal», con lo spazio, nella finestra e nei collegamenti."
+      }
+    ]
+  },
+  {
+    "version": "1.0.0",
+    "date": "2026-12-23",
+    "changes": [
+      {
+        "summary": "Il programma si chiama Vulz Journal: «Genesi» resta il titolo del libro.",
+        "details": "I numeri delle versioni ripartono da 1.0.0. Al primo avvio l'archivio, le copie di sicurezza e le preferenze passano da soli al nuovo programma; la vecchia cartella non viene toccata e resta come riserva."
+      }
+    ]
+  },
+  {
+    "version": "Beta",
+    "date": "2026-10-07",
+    "dateTo": "2026-10-16",
+    "note": "Le prime versioni, quando il programma si chiamava ancora Genesi, riassunte in una voce sola.",
+    "changes": [
+      {
+        "summary": "Poesie e raccolte, da ordinare trascinandole.",
+        "details": "Ogni poesia ha titolo, testo, data e commenti, e può stare in una raccolta o da sola. La ricerca guarda titoli, testi, commenti e nomi delle raccolte."
+      },
+      {
+        "summary": "Note dell'autore, dentro o tra le raccolte.",
+        "details": "Una nota sta al suo posto tra le poesie ma non viene numerata. Può stare anche tra una raccolta e l'altra, per esempio come prefazione."
+      },
+      {
+        "summary": "Cronologia delle versioni di ogni poesia.",
+        "details": "Ogni salvataggio con modifiche conserva una versione: si guarda in anteprima e si ripristina, senza perdere quelle dopo."
+      },
+      {
+        "summary": "Cestino da cui recuperare poesie e raccolte."
+      },
+      {
+        "summary": "Poesie e raccolte completate, con la stella e la barra dell'obiettivo.",
+        "details": "«Salva e termina» salva la poesia e la segna come completata. Quando le poesie completate raggiungono l'obiettivo partono i fuochi d'artificio."
+      },
+      {
+        "summary": "Importazione da Word, con anteprima.",
+        "details": "Il programma riconosce raccolte, poesie, date e note in un documento .docx. Se una poesia c'è già con un testo diverso, scegli tu quale tenere, o tutte e due."
+      },
+      {
+        "summary": "Esportazione del libro in Word e in PDF, in formato A5.",
+        "details": "Il PDF è pronto da stampare e rilegare, con frontespizio, indice e il carattere scelto al momento. Si possono esportare solo le poesie completate e aggiungere i commenti come note a piè di pagina."
+      },
+      {
+        "summary": "Copie di sicurezza automatiche.",
+        "details": "Una copia dell'archivio a ogni avvio, se qualcosa è cambiato, e una prima di ogni ripristino e di ogni importazione; si conservano le ultime 10."
+      },
+      {
+        "summary": "Tema chiaro e tema scuro."
+      }
+    ]
+  }
+]

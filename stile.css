@@ -289,3 +289,20 @@ html[data-vista="desktop"] #vista-mobile, html[data-vista="mobile"] #vista-deskt
   .apertura .logo { font-size: min(2.75rem, 11vw); }
   .barra .logo { font-size: min(2.5rem, 12vw); }
 }
+
+/* Novità delle versioni, in fondo alla pagina di un'app */
+.novita summary { cursor: pointer; }
+.rilascio { max-width: 760px; margin-bottom: 10px; padding: 12px 18px; background: var(--card); border: 1px solid var(--bordo); border-radius: 12px; }
+.rilascio > summary strong { margin: 0 8px 0 4px; font-size: 1.125rem; }
+.rilascio > summary span, .novita small { color: var(--testo2); font-size: .875rem; }
+.rilascio > .nota { margin: 10px 0 0; }
+.rilascio ul { margin: 12px 0 4px; }
+.novita small { white-space: nowrap; }
+.novita small::before { content: "· "; }
+/* Come nell'app: «…» apre la spiegazione, «meno» la richiude */
+.spiegazione > summary { list-style: none; }
+.spiegazione > summary::-webkit-details-marker { display: none; }
+.spiegazione > summary::after { content: "\a0…"; color: var(--accento); font-weight: 600; }
+.spiegazione[open] > summary::after { content: "\a0 meno"; }
+.spiegazione p { margin: 4px 0 6px; color: var(--testo2); font-size: .9375rem; }
+.precedenti > summary { margin: 18px 0 14px; color: var(--accento); font-weight: 600; }

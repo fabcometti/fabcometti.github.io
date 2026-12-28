@@ -1,0 +1,815 @@
+{
+  "versions": [
+    {
+      "version": "1.0.6",
+      "date": "2026-12-20",
+      "changes": [
+        {
+          "summary": "Avvio dell'app più curato, con l'icona e la fase in corso.",
+          "details": "Mentre l'app si apre si vedono l'icona di VulzBudget, il nome e un cerchio che gira, con sotto cosa sta facendo: «Apro i dati…», «Sincronizzo con Google Drive…», «Registro i pianificati…», «Preparo la Dashboard…». In fondo c'è la versione. Anche la schermata che Android mostra per primo, con l'icona, ha ora il colore notte dell'app invece del bianco o del nero del telefono.",
+          "devices": ["phone"]
+        },
+        {
+          "summary": "Durante la sincronizzazione l'icona in alto a destra gira.",
+          "details": "Mentre la sincronizzazione con Google Drive è in corso, le frecce dell'icona in alto a destra girano; finita, torna l'icona dello stato (a posto, da fare, errore).",
+          "devices": ["phone"]
+        },
+        {
+          "summary": "Flussi: i movimenti di un blocco sono solo quelli del suo importo.",
+          "details": "Aprendo i movimenti di una categoria con sottocategorie, l'elenco non comprende più le sottocategorie passate dall'altra parte del diagramma (per esempio una sottocategoria di uscita che nel periodo ha un netto in entrata): i movimenti tornano con l'importo del blocco.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Flussi: nomi e importi delle colonne di mezzo più leggibili.",
+          "details": "Nelle colonne di mezzo, dove la scritta sta sopra i nastri, nome e importo hanno il colore del testo principale del tema, senza fondino, e si leggono su qualunque colore del nastro.",
+          "devices": ["pc", "phone"]
+        }
+      ]
+    },
+    {
+      "version": "1.0.5",
+      "date": "2026-12-20",
+      "changes": [
+        {
+          "summary": "Report: nuovo report «Flussi», come le entrate si dividono tra le spese e i risparmi.",
+          "details": "Nei Report, dopo Mese per mese. Un diagramma a nastri: a sinistra le categorie di entrata, al centro le Entrate, a destra le categorie di uscita, ogni nastro largo quanto il suo importo. I Risparmi (entrate meno uscite) sono un blocco tra le uscite, o tra le entrate se si è speso più di quanto è entrato; una voce con il netto di segno opposto passa dall'altra parte e quelle sotto l'1% si uniscono in «Altre». Tre modalità: 3 colonne, 4 colonne (le uscite aperte nelle loro sottocategorie) e Tutto l'albero. Sotto il diagramma le voci con importo e quota: scegliendo una voce, o toccando un blocco o un nastro, il suo nastro si evidenzia, e da lì si aprono i suoi movimenti. Valgono i filtri dei report.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Flussi: il diagramma si ingrandisce fino all'800%.",
+          "details": "Con − e +, e «Adatta» per tornare al 100%, il diagramma si ingrandisce in larghezza e in altezza e scorre nelle due direzioni. I testi restano della stessa misura e il nome di un blocco sta a metà della sua parte visibile. Sul telefono si ingrandisce anche con il pizzico di due dita, attorno al punto tra le dita.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Flussi: zoom con la rotellina e scorciatoie da tastiera.",
+          "details": "Ctrl+rotellina ingrandisce attorno al puntatore; Ctrl++, Ctrl+− e Ctrl+0 ingrandiscono, riducono e adattano. Nella tabella ↑ e ↓ cambiano la voce evidenziata, Invio o il doppio clic ne aprono i movimenti.",
+          "devices": ["pc"]
+        },
+        {
+          "summary": "Il titolo della finestra mostra la versione.",
+          "details": "Nella barra del titolo e in quella delle applicazioni compare «VulzBudget» con il numero della versione installata, così si vede subito quale versione è aperta.",
+          "devices": ["pc"]
+        },
+        {
+          "summary": "Novità delle versioni: nelle voci che raccolgono più versioni la data sta sotto il titolo.",
+          "details": "Prima la data «dal … al …» occupava quasi tutta la riga e il titolo, come «Versioni 0.9.2 – 0.13.2», andava a capo ogni poche lettere.",
+          "devices": ["phone"]
+        }
+      ]
+    },
+    {
+      "version": "1.0.4",
+      "date": "2026-12-20",
+      "changes": [
+        {
+          "summary": "Categorie: la priorità con le stelle colorate e il numero dei movimenti.",
+          "details": "Nell'elenco delle Categorie la priorità non è più un numero: sono 5 stelle, rosse per priorità 1 e 2, arancio per 3, verdi per 4 e 5. Due colonne nuove contano i movimenti della categoria nell'anno in corso e in tutto, compresi quelli futuri già inseriti; per una categoria con sottocategorie, tra parentesi e in grigio, quelli di tutte le sottocategorie, es. «10 (72)». Sul telefono stelle e conteggi stanno sotto il nome, es. «2026: 10 (72) · totali: 150 (900)».",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Categorie: una linea laterale mostra l'albero.",
+          "details": "Nell'elenco delle Categorie sotto l'icona di una categoria scende una linea, con un trattino verso ogni sottocategoria, fino all'ultima; le linee dei livelli sopra proseguono accanto finché il ramo continua. Seguono i filtri; nella ricerca restano solo i rientri.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Movimenti: il filtro Categoria può escludere le sottocategorie.",
+          "details": "Accanto al filtro Categoria c'è un pulsante con l'icona ad albero, attivo per una categoria con sottocategorie. Acceso, come prima, mostra anche i movimenti delle sottocategorie; spento, solo quelli della categoria scelta. Sul telefono sta nel foglio dei filtri, con lo stato scritto sotto. La scelta resta cambiando categoria e torna «comprese» al cambio di intestatario.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Nuovo movimento: scegliendo Entrata le categorie proposte sono le entrate.",
+          "details": "Finché il movimento non ha una categoria, il selettore delle categorie segue il tipo scelto in Comportamento: Entrata mostra le Entrate, Trasferimento i Trasferimenti. Prima restava sulle Uscite. Con una categoria già scelta il selettore resta sulla sua famiglia.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Schede: il campo in cui si scrive resta sopra la tastiera.",
+          "details": "Con la tastiera aperta la scheda scorre fino a mostrare tutto il campo con il cursore. Prima, per esempio, la Descrizione del movimento restava coperta.",
+          "devices": ["phone"]
+        }
+      ]
+    },
+    {
+      "version": "1.0.3",
+      "date": "2026-12-19",
+      "changes": [
+        {
+          "summary": "Saldi dei conti: i conti a zero sono nascosti, e si possono mostrare.",
+          "details": "Il widget «Saldi dei conti» della Dashboard non mostra più i conti con saldo zero. «Mostra i conti a zero» li fa vedere, «Nascondi i conti a zero» li toglie di nuovo; la scelta resta, per ogni widget. Il totale e i totali dei gruppi non cambiano. Gli archiviati a zero restano nascosti comunque.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Saldi dei conti: le scelte stanno nel menu dell'ingranaggio.",
+          "details": "Sul telefono «Solo i conti di liquidità» / «Mostra tutti i conti» e «Mostra i conti a zero» / «Nascondi i conti a zero» non sono più due pulsanti sotto l'elenco: si aprono toccando l'ingranaggio accanto ad «a oggi», così il widget occupa meno spazio.",
+          "devices": ["phone"]
+        },
+        {
+          "summary": "Menu e tendine con una grafica nuova.",
+          "details": "I menu che si aprono con un tocco o tenendo premuta una riga, i suggerimenti «i» e le tendine delle caselle a scelta hanno lo stesso aspetto del resto dell'app: colori del tema, angoli arrotondati, un'ombra leggera e il carattere dell'app. Le voci sono più alte e si toccano meglio; quella scelta, o toccata, prende il colore dell'accento.",
+          "devices": ["phone"]
+        }
+      ]
+    },
+    {
+      "version": "1.0.2",
+      "date": "2026-12-16",
+      "changes": [
+        {
+          "summary": "Report: Indietro risale di un livello di categoria.",
+          "details": "In un report aperto su una sottocategoria, il tasto Indietro torna alla categoria sopra, un livello alla volta, invece di riportare alla Dashboard. Dal primo livello Indietro funziona come prima.",
+          "devices": ["phone"]
+        },
+        {
+          "summary": "Confronto tra periodi: sotto il grafico ci sono le etichette di tutti i periodi.",
+          "details": "Prima compariva solo quella del primo periodo. Le etichette larghe, come quelle di 3 mesi, si inclinano quando non stanno dritte.",
+          "devices": ["phone"]
+        },
+        {
+          "summary": "Personalizza la Dashboard: niente + tondo sopra le ×, e Indietro esce dalla personalizzazione.",
+          "details": "Mentre si personalizza la Dashboard il pulsante + in basso non c'è, così la × dell'ultimo widget si tocca. Indietro chiude la personalizzazione come «Fine»; prima mandava l'app in secondo piano. Le modifiche si salvano già una per una.",
+          "devices": ["phone"]
+        },
+        {
+          "summary": "Le categorie con lo stesso nome si distinguono.",
+          "details": "Cercando una categoria nella scheda di un movimento, quelle con lo stesso nome sotto padri diversi mostrano tutta la catena dei padri («Casa › Bollette › Luce», «Ufficio › Bollette › Luce»). Sul telefono, cercando nella schermata Categorie, sotto il nome compare «in» seguito dal padre.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Tag: la scelta vuota dice perché.",
+          "details": "Se la categoria del movimento non ammette tag, o se quelli ammessi sono già tutti sul movimento, la scelta dei tag lo spiega invece di aprirsi vuota. Scrivendo un nome si crea comunque un tag nuovo.",
+          "devices": ["phone"]
+        },
+        {
+          "summary": "Pianificato ricevuto da un altro intestatario: si vede la propria categoria.",
+          "details": "Nella scheda in sola lettura di un pianificato di un altro intestatario compare la categoria di chi lo riceve, invece di «Categoria non più disponibile».",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "«Abbina…» anche dalla pressione lunga su un movimento.",
+          "details": "Nei Movimenti la pressione lunga su una riga offre anche «Abbina…», come il menu ⋮ della scheda. Se una scadenza con lo stesso importo è già scelta, Indietro chiude la scheda senza chiedere di annullare modifiche che non ci sono.",
+          "devices": ["phone"]
+        },
+        {
+          "summary": "Conflitto di sincronizzazione: pulsante «Decidi dopo».",
+          "details": "Nel dialogo «Dati cambiati in due posti» il pulsante «Decidi dopo» rimanda la scelta, come la freccia indietro: non si sostituisce nulla e la domanda torna alla prossima sincronizzazione.",
+          "devices": ["phone"]
+        }
+      ]
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-16",
+      "changes": [
+        {
+          "summary": "Report «Confronto tra periodi»: le categorie di un periodo accanto ai periodi prima.",
+          "details": "Nei Report, sotto «Per categoria». Si sceglie un periodo in alto (un anno, gli ultimi 3 mesi, un periodo qualsiasi) e quanti periodi confrontare: 2, 3, 6 o 12, della stessa durata, fino al primo movimento. La tabella ha una colonna per periodo e, sotto ogni importo, la variazione rispetto al periodo prima: in arancione le uscite che crescono e le entrate che calano; in fondo la media e il totale. Il grafico mostra la riga scelta nella tabella (all'inizio il totale) con la media tratteggiata. Una categoria con › si apre sulle sue sottocategorie, confrontate allo stesso modo. Sul telefono ogni riga mostra il periodo scelto con la variazione e la media; i periodi prima si leggono nel grafico, il tocco sceglie la riga e la pressione lunga apre le sottocategorie.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Il pulsante in alto crea l'elemento della schermata in cui sei.",
+          "details": "Nelle schermate a elenco il pulsante in alto a destra e Ctrl+N creano il loro elemento («Nuovo pianificato», «Nuovo conto»…), e il pulsante «Nuovo» della pagina non c'è più. Nei Movimenti, nella Dashboard e nelle altre schermate resta «Nuovo movimento». Nei Pianificati sparisce il + tondo di «Prossimi movimenti», che resta nella Dashboard.",
+          "devices": ["pc"]
+        },
+        {
+          "summary": "Pianificati: il + in basso crea un pianificato.",
+          "details": "Nella schermata Pianificati il pulsante + in basso apre un pianificato nuovo invece di un movimento; nelle altre schermate resta il nuovo movimento.",
+          "devices": ["phone"]
+        },
+        {
+          "summary": "Con la finestra stretta tutto resta leggibile.",
+          "details": "Le colonne degli elenchi si stringono in proporzione e i nomi lunghi finiscono con «…»; nei grafici a 12 mesi le date sull'asse si diradano secondo la larghezza; «Prossimi movimenti» si dispone come sul telefono; nella Dashboard e nelle Categorie i testi non si sovrappongono più.",
+          "devices": ["pc"]
+        },
+        {
+          "summary": "Messaggi di errore e di informazione con i colori dell'app.",
+          "details": "Le finestre dei messaggi hanno il tema dell'intestatario (notte o giorno, con la sua scala di colori) invece dell'aspetto di Windows. Nella Dashboard, con «Personalizza», la × per togliere un widget è un bollino sul suo angolo.",
+          "devices": ["pc"]
+        },
+        {
+          "summary": "Novità delle versioni: le icone del computer e del telefono stanno in colonna.",
+          "details": "Accanto a ogni novità l'icona del computer e quella del telefono hanno ognuna la sua colonna, così si vede subito dove vale; prima stavano in fila e, in una novità del solo telefono, il telefono finiva al posto del computer.",
+          "devices": ["pc", "phone"]
+        }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-14",
+      "changes": [
+        {
+          "summary": "La prima versione completa, per il PC e per il telefono insieme.",
+          "details": "VulzBudget ha tutte le funzioni previste, sul PC e sul telefono Android, con gli stessi dati scambiati tramite Google Drive. PC e telefono hanno lo stesso numero di versione e vanno aggiornati insieme: una versione vecchia rifiuta i backup di una più nuova.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Novità delle versioni: accanto a ogni novità l'icona del PC, del telefono o di tutti e due.",
+          "details": "Ogni novità dice su quale dispositivo vale. Le novità delle versioni fino alla 0.16.0 sono tutte del PC, perché il telefono non c'era ancora.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Movimenti: con una ricerca o un filtro, i saldi dicono «di tutti i movimenti».",
+          "details": "Il saldo iniziale e quello finale del periodo contano sempre tutti i movimenti del conto, anche quando l'elenco ne mostra solo una parte (ricerca, categoria o tag). Con uno di questi filtri attivi, sotto i due riquadri compare «di tutti i movimenti», così non si scambiano per i totali dei movimenti mostrati.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Un pianificato nuovo parte da «Una tantum».",
+          "details": "La frequenza di un pianificato nuovo è «Una tantum»; per una serie si sceglie la ricorrenza (settimane, mesi, anni).",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Trasferimento tra intestatari: per il destinatario prima le categorie di entrata.",
+          "details": "Nella categoria con cui il destinatario vede il trasferimento compaiono prima quelle che per lui sono un'entrata (compresi trasferimenti e rettifiche, che contano con il segno dell'importo), poi, in grigio, quelle di uscita, che restano comunque sceglibili.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Report Saldo totale: i nomi lunghi dei conti finiscono con «…».",
+          "details": "Nella tabella sotto il grafico un nome di conto troppo lungo si accorcia con «…» invece di sovrapporsi agli importi.",
+          "devices": ["pc"]
+        },
+        {
+          "summary": "Telefono: i campi che non si possono modificare si riconoscono subito.",
+          "details": "Su un movimento in sola lettura (per esempio quello ricevuto da un altro intestatario) i campi a scelta hanno l'aspetto dei campi disattivati e le stelle della priorità sono grigie, come importo e data.",
+          "devices": ["phone"]
+        },
+        {
+          "summary": "Telefono: l'icona dell'app è la stessa del PC.",
+          "details": "Nella schermata Home e nell'elenco delle app del telefono VulzBudget ha l'icona del programma per il PC.",
+          "devices": ["phone"]
+        }
+      ]
+    },
+    {
+      "version": "0.16.1",
+      "date": "2026-12-12",
+      "changes": [
+        {
+          "summary": "VulzBudget anche sul telefono Android, con gli stessi dati del PC.",
+          "details": "L'app per il telefono ha tutte le funzioni del PC, con le stesse regole: movimenti, pianificati, wishlist, budget, obiettivi, dashboard, report, anagrafiche, cestino, backup e importazione da Fast Budget. PC e telefono non uniscono i dati: ognuno ha il database intero e se lo scambiano con i backup su Google Drive, nella stessa cartella VulzBudget/Backup. Aggiorna sempre insieme PC e telefono: una versione vecchia rifiuta i backup di una più nuova.",
+          "devices": ["phone"]
+        },
+        {
+          "summary": "All'apertura l'app si allinea con Google Drive.",
+          "details": "Prima di mostrare i dati controlla se qualcosa è cambiato qui o su Drive. Se è cambiato solo su Drive prende quei dati (con la copia locale di quelli attuali); se è cambiato solo qui carica il suo backup; se non è cambiato nulla si apre e basta. Senza rete, dopo 15 secondi si apre con i dati locali e un avviso. I pianificati con registrazione automatica si registrano solo dopo una sincronizzazione riuscita, perché PC e telefono non registrino la stessa scadenza due volte.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Backup: «Sincronizza ora» (Ctrl+S sul PC).",
+          "details": "Fa gli stessi controlli dell'apertura, quando vuoi. Se su Drive ci sono dati più recenti l'app avvisa e si riavvia per usarli. «Esegui backup ora» non carica nulla se nel frattempo Drive è cambiato: rimanda a «Sincronizza ora». Alla chiusura il backup automatico vale come prima, ma se Drive è cambiato la scelta si rimanda all'apertura successiva.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Dati cambiati sul PC e sul telefono: scegli tu quale versione tenere.",
+          "details": "Un dialogo mostra le due versioni, con dispositivo, data e ora, e puoi anche decidere dopo. Quella scartata non si perde: va nella cartella Conflitti di Drive, non si elimina mai da sola e si ripristina dalla schermata Backup con «Mostra i conflitti».",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Backup: tenuti più a lungo, con il dispositivo che li ha fatti.",
+          "details": "Ora restano gli ultimi 10 più l'ultimo di ogni giorno per 30 giorni. L'elenco dice da quale dispositivo viene ogni backup. Nel backup entrano anche le associazioni e le regole dell'importazione da Fast Budget; un backup vecchio che non le ha lascia quelle che ci sono.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Scadenze in sospeso nel periodo verificato: si registrano in un altro giorno.",
+          "details": "Prima davano un errore. Ora la finestra si apre con il giorno dopo la data di verifica e accanto alla data spiega che in quella originale non si può più registrare. Puoi anche saltarla.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Report: correzioni a Saldo totale e ai grafici di 12 mesi.",
+          "details": "In Saldo totale «Inizio periodo» e la variazione partono dal saldo del giorno prima dell'inizio, non dalla fine del primo mese. Nei grafici di 12 mesi con le date complete c'è un'etichetta ogni due mesi, e nella tabella di Mese per mese il nome del mese non si taglia più.",
+          "devices": ["pc", "phone"]
+        }
+      ]
+    },
+    {
+      "version": "0.16.0",
+      "date": "2026-12-08",
+      "changes": [
+        {
+          "summary": "Wishlist: nuova schermata per gli articoli che vorresti comprare.",
+          "details": "Da Ctrl+7 o Alt+W. Ogni articolo ha prezzo indicativo, categoria, conto, priorità e, se vuoi, negozio, luogo, persona, tag e un link da aprire nel browser (Ctrl+O). L'elenco mostra prima quelli con la priorità più alta. Finché non li compri non contano da nessuna parte: previsioni, dashboard, budget e report restano uguali."
+        },
+        {
+          "summary": "Wishlist: «Conferma acquisto» trasforma un articolo in un movimento.",
+          "details": "Ctrl+R nell'elenco o nella scheda apre il movimento già compilato, con la data di oggi e il prezzo selezionato. Da lì la spesa conta ovunque; in Movimenti ha un cuore che dice da quale articolo viene. Gli articoli comprati si rivedono con «Mostra acquistati». Eliminando il movimento, l'articolo torna tra i desiderati."
+        },
+        {
+          "summary": "Movimento: abbinarlo a una scadenza pianificata dalla sua finestra.",
+          "details": "Il pulsante «Abbina…» (Ctrl+B) di un movimento salvato, entrata o uscita, elenca le scadenze pianificate a cui può corrispondere: quella scelta risulta registrata e il movimento non cambia. Si può anche su un movimento verificato. Lo stesso pulsante, mentre registri una scadenza, la abbina a un movimento che esiste già."
+        },
+        {
+          "summary": "Altri comandi degli elenchi anche nelle finestre.",
+          "details": "Mentre registri una scadenza in sospeso puoi saltarla con «Salta la scadenza» (Ctrl+Shift+S). Nella finestra di un'uscita c'è «Collega a…» (Ctrl+L), per collegarla all'entrata di un altro intestatario. «Elimina» (Ctrl+Shift+Canc) è ora anche nelle schede di conti, intestatari, tag, negozi, luoghi, persone, budget e obiettivi."
+        }
+      ]
+    },
+    {
+      "version": "0.15.0",
+      "date": "2026-12-08",
+      "changes": [
+        {
+          "summary": "Obiettivi: nuova schermata per seguire i risparmi verso un traguardo.",
+          "details": "Da Ctrl+5. Un obiettivo è il saldo da raggiungere su un conto di accantonamento, con una scadenza facoltativa. L'elenco mostra accumulato, mancante, barra di avanzamento e, se c'è una scadenza, quanto mettere da parte ogni mese. La casella «Conta il saldo di partenza» decide se quello che c'era già sul conto vale nell'avanzamento. La tacca sulla barra segna a quanto dovresti essere dopo i mesi conclusi. F3 apre i movimenti; «Mostra conclusi» fa comparire quelli raggiunti con la scadenza passata."
+        },
+        {
+          "summary": "Dashboard: nuovo widget Obiettivi.",
+          "details": "Si aggiunge da Personalizza (Ctrl+E). Mostra gli obiettivi non conclusi, con la barra e il ritmo; Invio o doppio clic aprono l'obiettivo."
+        },
+        {
+          "summary": "Report: nuovo report «Obiettivi».",
+          "details": "Un obiettivo alla volta, dal suo inizio a oggi o alla scadenza: il saldo del conto con la linea da raggiungere e, per ogni mese, accantonato, saldo e mancante. Il «?» apre i movimenti del mese."
+        },
+        {
+          "summary": "Report: scegliere quali categorie contare.",
+          "details": "Al posto del filtro della categoria, un pulsante apre l'albero con le caselle, la ricerca, «Tutte», «Nessuna» e «Solo questa». Una sottocategoria segue il padre, ma si può cambiare da sola. La scelta vale per i report Per categoria, Mese pianificato, Mese per mese e Per tag, negozio, luogo o persona; resta salvata per ogni intestatario e il pulsante si evidenzia se manca qualcosa. Nel Mese pianificato c'è anche la casella della spesa libera. «Apri nei Report» usa una scelta temporanea."
+        },
+        {
+          "summary": "Piccole rifiniture.",
+          "details": "Nei Budget il pannello dei movimenti si aggiorna dopo la modifica di un movimento. Il segno di spunta è centrato nelle caselle."
+        }
+      ]
+    },
+    {
+      "version": "0.14.1",
+      "date": "2026-12-05",
+      "changes": [
+        {
+          "summary": "Pianificati: abbinare una scadenza a un movimento già registrato.",
+          "details": "In «Prossimi movimenti» Ctrl+L (o il pulsante «Abbina…», accanto a «Salta») abbina una scadenza in sospeso o da venire a un movimento già registrato, che non cambia: la scadenza risulta registrata. Il dialogo elenca i movimenti della stessa forma entro 15 giorni dalla scadenza, prima quelli con lo stesso importo; è già scelto solo quello con lo stesso importo (Invio conferma), con una nota se data o importo sono diversi. Si può anche nel periodo verificato; non vale per gli importi da spendere, e le scadenze ricevute da un altro intestatario le abbina il mittente."
+        },
+        {
+          "summary": "Dashboard: i trasferimenti tra intestatari possono cambiare il pieno dell'indicatore delle entrate.",
+          "details": "In fondo alla card «Quanto resta delle entrate» il pulsante «Trasferimenti tra intestatari nel pieno» / «come uscite» sceglie come contarli. Con la scelta accesa i trasferimenti con gli altri intestatari già fatti cambiano il pieno (quelli mandati lo tolgono, quelli ricevuti lo aggiungono) invece di contare come uscite ed entrate; quelli pianificati restano nei preventivati. La riga sotto il titolo lo ricorda."
+        },
+        {
+          "summary": "Report: nuovo report «Mese pianificato», speso e da spendere per categoria.",
+          "details": "Su un mese dell'intestatario (di partenza quello in corso, Alt+← / Alt+→ per cambiarlo) somma per categoria quanto è già speso e quanto resta secondo i pianificati: le scadenze non ancora registrate né saltate, il residuo degli importi da spendere e, nelle uscite, la spesa libera dei giorni rimasti. Colonne in due parti o torta del previsto, tabella con Speso, Da spendere, Previsto e Quota. Il «?» elenca i movimenti e poi, in corsivo, le scadenze e i residui da venire; Invio apre il movimento o la scheda del pianificato."
+        },
+        {
+          "summary": "Movimento e pianificato: creare una categoria nuova senza uscire dalla scheda.",
+          "details": "Il pulsante «Nuova…» accanto al campo Categoria (o Ins nel selettore a colonne) apre la scheda di una categoria nuova, figlia di quella aperta nel selettore, con tipo e segno della famiglia mostrata (uscita, entrata o trasferimento); è in comune, salvo sotto una categoria dell'intestatario. Salvata, diventa la categoria del movimento."
+        },
+        {
+          "summary": "Piccole rifiniture.",
+          "details": "Nella scheda del movimento la finestra non scorre più inutilmente: la parte destra prende l'altezza giusta fin dall'apertura."
+        }
+      ]
+    },
+    {
+      "version": "0.14.0",
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "summary": "Movimento e pianificato: nuova scelta della categoria, a colonne.",
+          "details": "In alto a destra due gruppi di pulsanti: «Categorie» (Alt+1, Alt+2, Alt+3) sceglie se il selettore mostra le categorie di uscita, di entrata o di trasferimento; «Comportamento» (Alt+U, Alt+E, Alt+T) decide se il movimento è un'uscita, un'entrata o un trasferimento. Nel selettore, scegliendo una categoria con sottocategorie le sue figlie si aprono in una colonna a destra. Il campo Categoria cerca in tutte. Le categorie personali hanno l'etichetta «p»."
+        },
+        {
+          "summary": "Movimenti: vista per mese e filtro della categoria con ricerca.",
+          "details": "Accanto al periodo, «Giorni» e «Mesi» (Ctrl+G, Ctrl+M): con Mesi si vede un anno alla volta, con una card per mese che ha la somma dei movimenti mostrati e il saldo a fine mese. All'avvio e cambiando intestatario si riparte dai giorni. Nel filtro Categoria si scrive parte del nome della categoria o del padre per trovarla."
+        },
+        {
+          "summary": "Conti: saldo, movimenti e totali dell'anno, e la panoramica del conto.",
+          "details": "L'elenco dei conti mostra quanti movimenti ha ogni conto, il saldo al 31 dicembre scorso, le entrate e le uscite dell'anno (trasferimenti compresi) e il saldo a oggi. Invio o doppio clic aprono la panoramica del conto (F2 la scheda): saldo, entrato e uscito, grafico mese per mese con il saldo a fine mese e due torte per categoria. «Apri nei movimenti» porta ai Movimenti del mese filtrati sul conto."
+        },
+        {
+          "summary": "Panoramica della categoria: torta delle sottocategorie e «Apri nei movimenti».",
+          "details": "Le sottocategorie sono in una torta con le righe accanto, al posto delle barre; al posto degli ultimi movimenti c'è il pulsante «Apri nei movimenti» (Alt+V), che apre i Movimenti del mese filtrati sulla categoria e sulle sottocategorie."
+        },
+        {
+          "summary": "Negozi, luoghi e persone: movimenti, entrato e speso, e solo quelli dell'intestatario.",
+          "details": "Gli elenchi mostrano per ognuno quanti movimenti ha l'intestatario, quanto è entrato e quanto ha speso, in tutto e dal 1° gennaio. Il filtro «Dell'intestatario / Tutti» parte dal primo: quelli usati nei suoi movimenti o pianificati, più quelli non usati da nessuno. Nei campi Negozio, Luogo e Persona del movimento quelli usati solo da altri intestatari vanno in fondo, attenuati."
+        },
+        {
+          "summary": "Categorie: filtro per trasferimenti e rettifiche, e priorità aggiornata sui movimenti.",
+          "details": "Il filtro sopra l'elenco ha anche «Solo trasferimenti» e «Solo rettifiche» («Tutte le categorie» di partenza). Cambiando la priorità di una categoria, la scheda chiede se aggiornare anche i movimenti e i pianificati che avevano ancora la vecchia; quelli nel periodo verificato restano come sono."
+        },
+        {
+          "summary": "Piccole rifiniture.",
+          "details": "Nei Pianificati «Prossimi movimenti» è largo come la card della spesa libera. I pulsanti con la stessa funzione hanno ovunque lo stesso aspetto. Nell'importatore di Fast Budget un elenco di regole vuoto lo dice, e nella scheda della regola il selettore delle categorie è più alto."
+        }
+      ]
+    },
+    {
+      "version": "0.13.14",
+      "date": "2026-12-01",
+      "changes": [
+        {
+          "summary": "Categorie: «Elimina» anche nella scheda.",
+          "details": "Aprendo una categoria già salvata (F2, «Modifica» o dalla panoramica) c'è «Elimina» in basso a sinistra, anche con Ctrl+Maiusc+Canc, con la stessa conferma dell'elenco: la categoria va nel cestino. Una categoria con sottocategorie o usata da un budget non si elimina: il motivo compare nella scheda."
+        }
+      ]
+    },
+    {
+      "version": "0.13.13",
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "summary": "Schermate più ordinate: barre dei comandi allineate e un solo pulsante evidenziato.",
+          "details": "Ricerca, elenchi a tendina e pulsanti hanno la stessa altezza, e la ricerca ha la stessa larghezza in tutte le schermate. L'unico pulsante evidenziato è «Nuovo movimento»: «Nuovo» e «Ripristina» sono pulsanti normali. Un elenco vuoto lo dice con un messaggio, le caselle di spunta si vedono meglio, i testi piccoli sono un po' più grandi e Importa / Esporta, Backup e Impostazioni hanno la stessa larghezza."
+        },
+        {
+          "summary": "Dashboard: «Personalizza» accanto al titolo e card più grandi.",
+          "details": "«Personalizza (Ctrl+E)» sta nella riga del titolo e non occupa più una riga sopra i widget. La spiegazione di lancette e spie dell'indicatore è nel suggerimento della «i» accanto al titolo, così l'indicatore e la ciambella delle spese sono più grandi; l'elenco delle spese mostra fino a 6 righe, poi scorre. I saldi dei conti sono più compatti."
+        },
+        {
+          "summary": "Pianificati: schede vere e nomi interi nei prossimi movimenti.",
+          "details": "Panoramica ed Elenco delle serie sono schede, con una linea sotto quella aperta. Il pulsante + «Nuovo pianificato» sta accanto al titolo di «Prossimi movimenti», dove nomi e cadenze vanno a capo invece di essere tagliati. Il campo della spesa libera, se vuoto, dice «Nessuna»."
+        },
+        {
+          "summary": "Movimenti, Budget, Report e Categorie: meno testi tagliati.",
+          "details": "Nei Movimenti le colonne Categoria e Conto sono più larghe, la colonna Tag sparisce quando nessun movimento mostrato ha tag e il calendario dei movimenti registrati da un pianificato ha il colore d'accento. Nei Budget c'è più spazio per la barra e le sue note. Nei Report la spiegazione si vede sotto il report scelto e le etichette dei grafici sono più grandi. Nelle Categorie non ci sono più le colonne «Categoria padre» e «Visibile a»: la categoria padre è nel suggerimento sul nome."
+        },
+        {
+          "summary": "Finestre di modifica più compatte.",
+          "details": "Sotto i campi non resta più uno spazio vuoto: il messaggio d'errore compare solo quando serve. «Elimina» e «Duplica» sono pulsanti normali («Elimina» con la scritta rossa), il + dei tag è grande come gli altri e l'icona è alta come i campi. Nel movimento e nel pianificato il selettore delle categorie è più largo e, se non è un trasferimento, l'elenco dei conti prende tutta la larghezza."
+        }
+      ]
+    },
+    {
+      "version": "0.13.12",
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "summary": "Dashboard: il widget «Budget del mese».",
+          "details": "Si aggiunge da Personalizza (Ctrl+E), nel catalogo: il layout predefinito non cambia. Mostra i budget attivi nel mese corrente, in ordine di nome, ognuno con la sua emoji, «speso di limite» e la barra con la tacca del giorno. Invio o doppio clic aprono la schermata Budget su quel budget; in fondo c'è «Apri Budget»."
+        },
+        {
+          "summary": "Report: il nuovo report «Budget».",
+          "details": "Si sceglie un budget e si vede il suo speso periodo per periodo, con una colonna per periodo (arancione se sforato) e il limite come linea. Il riepilogo dice in quanti periodi conclusi il limite è stato rispettato e la media dello speso. La tabella ha limite, speso e residuo; il «?» di una riga apre i movimenti di quel periodo. Contano solo le date del report: conto, categoria e tag non si usano."
+        },
+        {
+          "summary": "Budget: ritmo della spesa e quanto si può spendere al giorno.",
+          "details": "Accanto al nome c'è l'emoji della prima categoria (💰 per un budget su tutte le uscite). Nel periodo in corso la barra diventa arancione con la scritta «in anticipo sul ritmo» quando lo speso supera di oltre 5 punti la tacca del giorno, e sotto compare «puoi spendere ancora … al giorno»: quello che resta diviso per i giorni rimasti, oggi compreso."
+        },
+        {
+          "summary": "Budget: i pianificati da spendere della stessa categoria.",
+          "details": "Sotto la barra una riga per ogni pianificato «da spendere in una settimana / in un mese» in uscita con una categoria del budget (per un budget su tutte le uscite, qualunque categoria), es. «Spesa: restano 30 € di 80 €», più quanto è previsto nei lassi successivi del periodo. Sulla barra un tratto tratteggiato mostra lo speso previsto; se supera il limite diventa arancione e la riga dice di quanto."
+        },
+        {
+          "summary": "Report: Invio o doppio clic aprono il movimento.",
+          "details": "Nel pannello dei movimenti di una voce (il «?» dei report Per categoria, Per tag, negozio, luogo o persona, e Budget), Invio o doppio clic aprono il movimento, come già nella schermata Budget."
+        }
+      ]
+    },
+    {
+      "version": "0.13.11",
+      "date": "2026-11-29",
+      "changes": [
+        {
+          "summary": "Budget: la nuova schermata (Ctrl+4).",
+          "details": "Ogni budget ha un limite per periodo, mensile o di più mesi, su tutti i conti o su un conto solo, per alcune categorie o per tutte le uscite. In cima c'è il mese dell'intestatario, che si cambia con le frecce o con Alt+←/→; per ogni budget si vedono periodo, limite, speso e quanto resta. «Mostra non attivi» fa comparire anche quelli conclusi o non ancora partiti."
+        },
+        {
+          "summary": "Calendario dell'intestatario o solare.",
+          "details": "Con il calendario dell'intestatario i mesi partono dal suo giorno di inizio (per esempio dallo stipendio) e lo seguono se cambia; con quello solare vanno dal 1° all'ultimo giorno del mese. Nella scheda si scelgono il primo mese e, se serve, l'ultimo; se l'ultimo cade a metà di un periodo, il periodo finisce lì con il limite intero."
+        },
+        {
+          "summary": "Cosa conta nello speso.",
+          "details": "Con delle categorie contano tutti i loro movimenti, comprese le sottocategorie, e i rimborsi lo riducono. Senza categorie il budget conta tutte le uscite, come il totale Uscite dei Movimenti: le entrate non contano, e restano fuori le rettifiche e i trasferimenti tra i propri conti. Un passaggio di soldi a un altro intestatario conta come spesa."
+        },
+        {
+          "summary": "Barra di avanzamento con la tacca del giorno.",
+          "details": "La barra mostra quanto del limite è già speso; oltre il limite diventa arancione e la scritta dice «sforato di …». Nel periodo in corso una tacca segna quanta parte del periodo è già passata, così si vede subito se si sta spendendo più in fretta del previsto."
+        },
+        {
+          "summary": "I movimenti di un budget (F3).",
+          "details": "Con F3, o con il pulsante «Movimenti», sotto l'elenco si aprono i movimenti che formano lo speso del budget selezionato. Si ordinano per data o per importo; Invio o doppio clic aprono il movimento; Esc o la × chiudono il pannello."
+        },
+        {
+          "summary": "Conti e categorie usati da un budget non si eliminano.",
+          "details": "Per eliminarli bisogna prima eliminare il budget, oppure cambiargli il conto o togliergli la categoria: il messaggio dice quali budget lo impediscono. I budget eliminati vanno nel Cestino e da lì si ripristinano."
+        }
+      ]
+    },
+    {
+      "version": "0.13.10",
+      "date": "2026-11-28",
+      "changes": [
+        {
+          "summary": "Pianificati: quattro tipi di importo.",
+          "details": "Nella scheda del pianificato, sotto l'importo, l'elenco «Tipo di importo» (Alt+M) sceglie tra Esatto (il pianificato di sempre), Indicativo, «Da spendere: settimana» e «Da spendere: mese». Tra Esatto e Indicativo si passa sempre; un pianificato con scadenze già registrate o saltate non passa da «da spendere» agli altri tipi, né il contrario."
+        },
+        {
+          "summary": "Importo indicativo, per le spese di cui si conosce solo una cifra approssimativa.",
+          "details": "Per esempio «Bollo auto, circa 180 €, a marzo». Si comporta come un pianificato normale (una tantum o ricorrente, anche un trasferimento, con tag, negozio, luogo, persona, slittamento e Anticipa) e la previsione conta l'importo indicato. Negli elenchi l'importo ha davanti «≈». Non si registra da solo: registrandolo, l'importo è già selezionato, così si scrive subito quello vero, e la nota lo ricorda."
+        },
+        {
+          "summary": "Importi da spendere in una settimana o in un mese.",
+          "details": "Per una spesa fatta di tanti movimenti, per esempio «Spesa, 80 € da spendere in una settimana, ogni settimana» o «Vacanza, 600 € da spendere in un mese, dal 1° agosto». Ogni scadenza apre un lasso di tempo di 7 giorni, oppure fino al giorno prima dello stesso giorno del mese dopo. Lo consumano i movimenti dell'intestatario della categoria del pianificato (e delle sue sottocategorie), su qualunque conto; un rimborso riduce il consumato. Non diventa mai un movimento, non va in sospeso e non si registra; un lasso di tempo si può saltare, per esempio in una settimana di ferie. Può essere una tantum o ricorrente, purché ogni lasso finisca prima della scadenza successiva."
+        },
+        {
+          "summary": "Gli importi da spendere si distribuiscono giorno per giorno.",
+          "details": "Nella Panoramica dei pianificati l'importo si divide sui giorni del suo lasso di tempo, sia nel saldo stimato sia nella previsione. Nel lasso in corso la previsione conta solo quello che resta da spendere, diviso sui giorni rimasti da oggi in poi; un lasso a cavallo di due mesi conta in ognuno solo per i suoi giorni. Il riquadro «Scadenze fino a fine mese» conta solo la parte del lasso che cade nel mese, e una serie è conclusa quando finisce il suo ultimo lasso («in corso fino al…»)."
+        },
+        {
+          "summary": "Le stime di prima diventano importi da spendere.",
+          "details": "Al primo avvio l'app aggiorna il database (dopo averne fatto una copia locale): un pianificato stimato diventa «da spendere in una settimana» se si ripete a settimane, altrimenti «da spendere in un mese». Gli altri pianificati diventano Esatti, come erano."
+        },
+        {
+          "summary": "Novità delle versioni: il pulsante «?» in alto a destra (Maiusc+F1).",
+          "details": "Accanto a «Nuovo movimento» il pulsante «?» apre questa finestra: le versioni dalla più recente, con le novità in breve e, con «…», la spiegazione più lunga. La versione in uso ha l'etichetta «in uso». Lo storico parte dalla 0.6.0; dove le versioni non erano state annotate una per una, le novità sono raccolte in una voce sola."
+        }
+      ]
+    },
+    {
+      "version": "0.13.9",
+      "date": "2026-11-28",
+      "changes": [
+        {
+          "summary": "Movimenti: un calendario segnala i movimenti registrati da un pianificato.",
+          "details": "Nell'elenco dei Movimenti, accanto al posto del lucchetto, compare un piccolo calendario sui movimenti nati da una scadenza pianificata (con Registra, Anticipa o la registrazione automatica). Passandoci sopra con il mouse si legge da quale pianificato e da quale scadenza viene, per esempio «Registrato dal pianificato «Luce», scadenza del 15/08/2026». La stessa frase compare come nota in cima alla scheda del movimento. La data è quella prevista dal pianificato, prima dell'eventuale slittamento al giorno lavorativo: con Anticipa è diversa da quella del movimento e dice quale scadenza è stata anticipata. I movimenti inseriti a mano non hanno il calendario."
+        },
+        {
+          "summary": "Il movimento ricevuto da un altro intestatario mostra il pianificato del mittente.",
+          "details": "In un passaggio tra intestatari la scadenza la registra il mittente, ma anche il destinatario vede il calendario sul movimento collegato che riceve, con il nome del pianificato. Se il pianificato è finito nel cestino, l'indicazione resta: il movimento è comunque nato da lì."
+        }
+      ]
+    },
+    {
+      "version": "0.13.8",
+      "date": "2026-11-26",
+      "changes": [
+        {
+          "summary": "Dashboard a widget, da personalizzare con Ctrl+E.",
+          "details": "La Dashboard è fatta di riquadri (widget) che si possono aggiungere, togliere, spostare trascinandoli e ridimensionare. Si entra nella modalità di modifica con «Personalizza» (Ctrl+E) e se ne esce con lo stesso comando. Ogni intestatario ha il suo layout, salvato nelle impostazioni dell'utente; lo stesso tipo di widget può comparire più volte, ognuno con le sue scelte."
+        },
+        {
+          "summary": "Catalogo dei widget e «Ripristina predefinita».",
+          "details": "Nella modalità di modifica il catalogo elenca i widget disponibili da aggiungere. «Ripristina predefinita» riporta la Dashboard dell'intestatario corrente alla disposizione iniziale."
+        },
+        {
+          "summary": "Il foro dei grafici a ciambella resta proporzionato.",
+          "details": "Nei grafici a ciambella della Dashboard e dei Report il foro centrale è sempre un terzo del raggio, a qualunque dimensione del riquadro."
+        }
+      ]
+    },
+    {
+      "version": "0.13.7",
+      "date": "2026-11-26",
+      "changes": [
+        {
+          "summary": "Indicatore delle entrate: fascia gialla e spie della benzina e del motore.",
+          "details": "Sull'arco dell'indicatore «Quanto resta delle entrate» una fascia gialla segna la zona tra il 15% e il 30%. Due spie riassumono la situazione: la benzina guarda il saldo attuale, il motore i movimenti preventivati. Diventano arancioni sotto il 30% e lampeggiano sotto il 15%."
+        },
+        {
+          "summary": "La Dashboard si apre dall'inizio della pagina.",
+          "details": "Tornando sulla Dashboard la pagina parte sempre dall'alto, invece di restare dove era stata lasciata."
+        },
+        {
+          "summary": "Corretto il ripristino di un backup di una versione precedente.",
+          "details": "Ripristinando un backup fatto prima dell'ultima migrazione, all'avvio l'app doveva fare due copie locali del database nello stesso secondo e la seconda falliva. Ora le copie hanno anche i millesimi nel nome e il ripristino va a buon fine."
+        },
+        {
+          "summary": "Una categoria in comune non passa a un intestatario se altri hanno tag legati a lei.",
+          "details": "Prima, rendendo «dell'intestatario» una categoria in comune, i tag di altri intestatari legati a quella categoria restavano inutilizzabili. Ora l'app rifiuta il passaggio e dice quanti elementi lo impediscono."
+        },
+        {
+          "summary": "Impostazioni e regole di Fast Budget si salvano in modo più sicuro.",
+          "details": "Il file delle impostazioni e quello delle regole dell'importatore si scrivono prima in un file temporaneo e solo alla fine prendono il posto del vecchio: un'interruzione a metà salvataggio non li rovina più."
+        }
+      ]
+    },
+    {
+      "version": "0.13.6",
+      "date": "2026-11-26",
+      "changes": [
+        {
+          "summary": "Backup su Google Drive dalla nuova schermata Backup.",
+          "details": "Nel menu Strumenti la schermata Backup permette di collegare l'account Google («Collega…», si apre il browser una sola volta), eseguire subito un backup ed elencare quelli salvati su Drive. L'app vede solo i file che crea lei, nella cartella VulzBudget/Backup. Ogni backup è uno zip con il database e le impostazioni."
+        },
+        {
+          "summary": "Backup automatico alla chiusura, se i dati sono cambiati.",
+          "details": "Chiudendo l'app, se dall'ultimo backup sono cambiati i dati o le impostazioni dell'utente, parte il backup con una piccola finestra «Backup in corso…». Dura al massimo due minuti; se non riesce (per esempio senza internet) l'app si chiude comunque e l'errore viene segnalato all'avvio successivo. Su Drive si tengono gli ultimi 10 backup."
+        },
+        {
+          "summary": "Ripristino di un backup dall'elenco.",
+          "details": "Scelto un backup e confermato, l'app lo scarica, lo controlla e si riavvia. Prima di sostituire il database fa una copia locale di quello attuale. Delle impostazioni si ripristinano solo quelle dell'utente: quelle del PC (finestra, colonne…) restano. Un backup di una versione più recente dell'app viene rifiutato."
+        },
+        {
+          "summary": "Categoria del destinatario al fianco della Categoria.",
+          "details": "Nelle finestre del movimento e del pianificato, in un passaggio tra intestatari, la categoria con cui lo vede il destinatario («Categoria per …») sta subito accanto alla Categoria, invece che più in basso."
+        }
+      ]
+    },
+    {
+      "version": "0.13.5",
+      "date": "2026-11-26",
+      "changes": [
+        {
+          "summary": "Elimina e Duplica direttamente dalla finestra del movimento e del pianificato.",
+          "details": "In basso a sinistra nelle finestre ci sono Elimina (rosso, Ctrl+Maiusc+Canc) e Duplica (blu, Ctrl+D), senza tornare all'elenco. Le regole sono le stesse dell'elenco: per esempio un movimento verificato o ricevuto da un altro intestatario non si elimina."
+        },
+        {
+          "summary": "Pianificati: Anticipa (Ctrl+R).",
+          "details": "Quando un movimento previsto avviene prima del tempo, Anticipa nella scheda del pianificato registra con la data di oggi la prossima scadenza futura. Alla sua data quella scadenza risulta già registrata: niente sospeso e niente doppio conteggio nella previsione."
+        },
+        {
+          "summary": "Colonne ridimensionabili nei Movimenti e nelle anagrafiche.",
+          "details": "Le colonne degli elenchi con più colonne si allargano o si stringono trascinando il bordo nell'intestazione. Le larghezze si ricordano tra le impostazioni del PC."
+        }
+      ]
+    },
+    {
+      "version": "0.13.4",
+      "date": "2026-11-25",
+      "changes": [
+        {
+          "summary": "Nuova Dashboard.",
+          "details": "La prima schermata riassume il mese dell'intestatario: l'indicatore di quanto resta delle entrate, con il saldo progressivo; le spese del mese per categoria; i saldi dei conti raggruppati in liquidità, investito e accantonato; la Panoramica dei pianificati; i grafici del saldo; quattro riquadri che portano ai report."
+        },
+        {
+          "summary": "Prossimi movimenti: Invio registra, Canc salta.",
+          "details": "Nell'elenco dei prossimi movimenti della Panoramica, Invio o doppio clic registrano una scadenza in sospeso (o aprono quella già registrata) e Canc la salta. In cima compaiono anche le scadenze in sospeso dei mesi precedenti, così non si perdono."
+        },
+        {
+          "summary": "Selettore delle categorie: le categorie che raggruppano compaiono solo dove servono.",
+          "details": "Una categoria padre (per esempio «Altre entrate») compare solo nelle colonne in cui ha sottocategorie, invece di comparire anche in quella del suo segno predefinito."
+        },
+        {
+          "summary": "«Salva e nuovo» propone la categoria dal negozio anche dopo un salvataggio.",
+          "details": "Inserendo più movimenti di seguito con «Salva e nuovo», la categoria proposta per un negozio tiene conto anche dei movimenti appena salvati nella stessa finestra."
+        }
+      ]
+    },
+    {
+      "version": "0.13.3",
+      "date": "2026-11-23",
+      "changes": [
+        {
+          "summary": "Selettore delle categorie in tre colonne.",
+          "details": "Nella finestra del movimento le categorie sono divise in tre colonne: Uscite, Entrate e Trasferimenti (con le rettifiche). Alt+1, Alt+2 e Alt+3 portano alla colonna; in un movimento nuovo la colonna scelta propone anche il tipo (uscita, entrata, trasferimento)."
+        },
+        {
+          "summary": "Categoria proposta dal negozio.",
+          "details": "Scegliendo un negozio, l'app propone la categoria dell'ultimo movimento fatto in quel negozio."
+        },
+        {
+          "summary": "Nell'importo il punto vale come la virgola.",
+          "details": "Si può scrivere l'importo con il punto del tastierino numerico (12.50) e diventa 12,50 €. In più l'elenco dei conti è più alto e i campi in basso sono più distanziati."
+        }
+      ]
+    },
+    {
+      "version": "0.9.2 – 0.13.2",
+      "date": "2026-11-19",
+      "dateTo": "2026-11-23",
+      "note": "In questo tratto le versioni pubblicate non sono state annotate: le novità sono raccolte insieme.",
+      "changes": [
+        {
+          "summary": "Report.",
+          "details": "Nuova schermata Report: totali per categoria, per tag, negozio, luogo o persona e mese per mese, sempre sull'intestatario corrente e sui suoi mesi. Le caselle dei tipi di categoria decidono cosa contare (le rettifiche sono escluse all'inizio). Il pulsante «?» su una riga mostra i movimenti che la compongono, ordinabili per data o importo."
+        },
+        {
+          "summary": "Panoramica della categoria.",
+          "details": "Da una categoria si apre la sua panoramica con il grafico degli ultimi 12 mesi o dell'anno, a scelta, e il numero dei movimenti; i numeri si riferiscono al periodo del grafico."
+        },
+        {
+          "summary": "Statistiche al netto dei movimenti di segno opposto.",
+          "details": "Nei totali e nei report ogni voce conta il verso della sua categoria: un rimborso su una categoria di spesa riduce la spesa invece di sommarsi alle entrate. Una voce può anche risultare negativa, per esempio con i soli rimborsi del periodo."
+        },
+        {
+          "summary": "Trasferimenti tra intestatari come movimenti collegati.",
+          "details": "Un passaggio di denaro verso un altro intestatario diventa due movimenti: l'uscita del mittente e l'entrata collegata del destinatario, ognuno con la sua categoria (il mittente sceglie anche quella del destinatario). Il destinatario lo vede in sola lettura e può cambiare solo i propri tag; modifiche ed eliminazione si fanno dal mittente. Con «Collega a…» nella schermata Movimenti si uniscono un'uscita e un'entrata già esistenti con lo stesso importo."
+        },
+        {
+          "summary": "Pianificati: filtro per conto e conto proposto all'apertura.",
+          "details": "La schermata Pianificati si può filtrare per conto, e ogni intestatario può avere un conto che la schermata mostra all'apertura."
+        },
+        {
+          "summary": "Grafico della Panoramica dei pianificati più leggibile.",
+          "details": "L'asse dei saldi parte da zero o dal minimo del mese; sotto zero parte dallo scaglione successivo. Il riquadro di un punto elenca tutte le scadenze del giorno; un clic su un punto lo ferma o lo libera, e sopra i punti il cursore diventa una mano."
+        },
+        {
+          "summary": "Elenchi raggruppati che scorrono in modo fluido.",
+          "details": "Le liste divise in gruppi (Categorie, Movimenti, scelta dell'icona) scorrono a pixel invece che a righe intere."
+        }
+      ]
+    },
+    {
+      "version": "0.9.1",
+      "date": "2026-11-18",
+      "changes": [
+        {
+          "summary": "Pianificati con importo stimato.",
+          "details": "Un pianificato può essere una stima di spesa fatta di più movimenti (per esempio la spesa della settimana): non diventa mai un movimento, ma viene consumato dai movimenti reali della sua categoria, e la previsione conta solo quello che resta."
+        },
+        {
+          "summary": "Spesa libera dell'intestatario.",
+          "details": "Si imposta quanto si spende senza preventivarlo, al giorno o al mese, e se si sottrae ogni giorno o ogni lunedì. Il saldo stimato e la previsione dei Pianificati ne tengono conto. Si cambia dalla scheda dell'intestatario oppure direttamente dalla Panoramica dei pianificati."
+        }
+      ]
+    },
+    {
+      "version": "0.7.1 – 0.9.0",
+      "date": "2026-11-02",
+      "dateTo": "2026-11-18",
+      "note": "Di questo tratto è certa solo la 0.9.0 del 18/11; eventuali versioni intermedie non sono state annotate.",
+      "changes": [
+        {
+          "summary": "Movimenti pianificati.",
+          "details": "Spese ed entrate previste, una tantum o ricorrenti (ogni tot settimane, mesi o anni), con fine a una data o dopo un certo numero di volte. Alla scadenza l'app propone il movimento già compilato da registrare, oppure la si salta; con la registrazione automatica si crea da solo. Lo slittamento al giorno lavorativo tiene conto di sabati, domeniche e festivi italiani. Una scadenza passata e non gestita resta in sospeso finché non la si registra o la si salta."
+        },
+        {
+          "summary": "Pianificati in due schede: Panoramica ed Elenco.",
+          "details": "La Panoramica mostra il mese con il grafico del saldo stimato, reale e previsto, i punti delle scadenze con il loro riquadro e l'elenco dei prossimi movimenti. L'Elenco raccoglie tutte le serie."
+        },
+        {
+          "summary": "Cestino.",
+          "details": "Nel menu Strumenti il Cestino mostra gli elementi eliminati, dal più recente, e li ripristina uno alla volta. Se un elemento collegato è a sua volta nel cestino, l'app dice cosa ripristinare prima."
+        },
+        {
+          "summary": "Schermata Impostazioni.",
+          "details": "Una schermata dedicata (Ctrl+,) raccoglie le impostazioni dell'app."
+        },
+        {
+          "summary": "Emoji per le categorie.",
+          "details": "Ogni categoria può avere un'emoji, scelta da una finestra con la ricerca in italiano; se non ce l'ha, eredita quella del padre. Le emoji compaiono negli elenchi e nei movimenti."
+        },
+        {
+          "summary": "Selettore delle categorie a un livello alla volta.",
+          "details": "Al posto dell'albero, nel movimento e nella scheda del tag le categorie si scelgono un livello alla volta, con il percorso in alto per tornare indietro."
+        },
+        {
+          "summary": "Categorie: padre dal selettore, filtro per segno, elenco raggruppato.",
+          "details": "Nella scheda della categoria il padre si sceglie con lo stesso selettore a livelli. L'elenco delle categorie si filtra per segno (entrate o uscite) ed è diviso in gruppi."
+        },
+        {
+          "summary": "Nomi degli intestatari unici.",
+          "details": "Due intestatari non possono più avere lo stesso nome, senza distinzione tra maiuscole e minuscole. I nomi ripetuti già presenti sono stati rinominati con « (2)», « (3)»…"
+        },
+        {
+          "summary": "Ritocchi all'importatore di Fast Budget.",
+          "details": "Dalla scheda di una regola si può creare subito una categoria nuova; accanto ai valori del filtro si vede quanti movimenti li hanno, divisi tra già presi da un'altra regola e senza regola; la scelta del file propone l'ultimo CSV importato; la finestra prende il tema dell'intestatario su cui si lavora."
+        }
+      ]
+    },
+    {
+      "version": "0.7.0",
+      "date": "2026-11-01",
+      "changes": [
+        {
+          "summary": "Importazione da Fast Budget.",
+          "details": "Nella nuova pagina Importa / Esporta (menu Strumenti) si importa il CSV esportato da Fast Budget in tre passi: si associano i conti di Fast Budget a quelli di VulzBudget, si scrivono le regole che decidono categoria, persona, luogo e tag dei movimenti (con l'anteprima di quelli presi), poi si importa. I trasferimenti tra conti vengono riconosciuti e uniti; un movimento già importato non entra una seconda volta. Associazioni e regole restano salvate per le importazioni successive."
+        },
+        {
+          "summary": "Al primo avvio si può importare da Fast Budget.",
+          "details": "Se non c'è ancora nessun intestatario, il dialogo iniziale propone di crearne uno oppure di importare i dati da Fast Budget."
+        },
+        {
+          "summary": "Elementi archiviabili.",
+          "details": "Conti, categorie, tag, negozi, luoghi e persone si possono archiviare dalla casella «Archiviato» della scheda. Restano nei saldi, nei totali e nei filtri (con «(archiviato)»), ma non si propongono più nelle scelte. Gli elenchi li nascondono; «Mostra archiviati» li fa ricomparire."
+        }
+      ]
+    },
+    {
+      "version": "0.6.1 – 0.6.2",
+      "date": "2026-10-25",
+      "note": "Le due versioni sono uscite la stessa sera: le novità sono raccolte insieme.",
+      "changes": [
+        {
+          "summary": "Icona del programma e collegamento.",
+          "details": "L'app ha la sua icona (provvisoria) e un collegamento per aprirla."
+        },
+        {
+          "summary": "Movimenti in una card per giorno, con i saldi.",
+          "details": "I movimenti sono raggruppati per giorno: in cima a ogni card la somma del giorno e il saldo a fine giornata dei conti di liquidità (o del conto filtrato). In basso il saldo iniziale e quello finale del periodo. Un asterisco segnala i movimenti che non cambiano la somma del giorno, per esempio un giroconto tra due conti di liquidità."
+        },
+        {
+          "summary": "Finestre di modifica con la loro larghezza.",
+          "details": "Prima tutte le finestre di modifica si aprivano larghe tre quarti dello schermo; ora ognuna ha la larghezza adatta al suo contenuto."
+        },
+        {
+          "summary": "Tag nuovo dal campo del +.",
+          "details": "Nella finestra del movimento basta scrivere il nome di un tag che non esiste nel campo del + e premere Invio per crearlo e aggiungerlo."
+        },
+        {
+          "summary": "Numero di versione nel menu.",
+          "details": "In fondo al menu laterale si legge la versione installata."
+        }
+      ]
+    },
+    {
+      "version": "0.6.0",
+      "date": "2026-10-25",
+      "changes": [
+        {
+          "summary": "Prima versione installata.",
+          "details": "La prima versione usata sui dati veri, installata nella cartella dei programmi dell'utente con il collegamento nel menu Start."
+        },
+        {
+          "summary": "Anagrafiche.",
+          "details": "Schermate per intestatari, conti, categorie (in comune o dell'intestatario, ad albero), tag, negozi, luoghi e persone, tutte con elenco, ricerca e scheda di modifica."
+        },
+        {
+          "summary": "Movimenti.",
+          "details": "Entrate, uscite e trasferimenti, anche tra intestatari diversi, con filtri per periodo, conto, categoria e tag e i totali di entrate, uscite e accantonato. «Verifica fino a…» protegge i movimenti controllati fino a una data: non si modificano più finché non si sposta indietro la data."
+        },
+        {
+          "summary": "Nuovo movimento da qualunque schermata (Ctrl+N).",
+          "details": "Il pulsante «Nuovo movimento» in alto a destra e la scorciatoia Ctrl+N funzionano in tutte le schermate."
+        },
+        {
+          "summary": "Tag generici o legati a una categoria.",
+          "details": "Un tag può valere per qualunque movimento oppure solo per una categoria e le sue sottocategorie; cambiando la categoria di un movimento, i tag non più ammessi si tolgono da soli."
+        }
+      ]
+    }
+  ]
+}
