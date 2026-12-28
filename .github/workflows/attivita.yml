@@ -1,0 +1,28 @@
+# Aggiorna il tracker di attività della home. Il segreto ACTIVITY_TOKEN è un token GitHub
+# con sola lettura (Contents: read-only) su VulzBudget, VulzJournal e VulzArchive.
+name: Attività
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: attivita
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/attivita.sh
+        env:
+          GH_TOKEN: ${{ secrets.ACTIVITY_TOKEN }}
+      # Un push fatto con GITHUB_TOKEN non fa ripartire GitHub Pages: la pubblicazione va chiesta a parte
+      - run: |
+          git add attivita.json
+          git diff --cached --quiet && exit 0
+          git -c user.name=fabcometti -c user.email=fabcometti.dev@gmail.com commit -m "Attività aggiornata"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
