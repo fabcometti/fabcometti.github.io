@@ -1,6 +1,57 @@
 {
   "versions": [
     {
+      "version": "1.0.7",
+      "date": "2026-12-31",
+      "changes": [
+        {
+          "summary": "L'app si chiama «Vulz Budget» e ha un'icona nuova.",
+          "details": "Il nome è staccato in tutta l'app: titolo della finestra, menu, messaggi e nome sotto l'icona del telefono. L'icona nuova è una V con il secondo tratto che diventa una freccia che sale, uguale su PC e telefono. Dati e backup restano quelli di prima.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Menu Start e barra delle applicazioni: il collegamento ha il nome nuovo.",
+          "details": "Nel menu Start il programma si trova come «Vulz Budget». Se l'icona era fissata sulla barra delle applicazioni, va fissata di nuovo: quella vecchia punta al nome di prima.",
+          "devices": ["pc"]
+        },
+        {
+          "summary": "Movimento: sotto il conto si vedono il saldo a oggi e quello dopo il movimento.",
+          "details": "Nella finestra del movimento, sotto il conto scelto, c'è il saldo a oggi; scrivendo l'importo compare anche il saldo dopo il movimento, che lo segue cifra per cifra. In un trasferimento i saldi stanno sotto tutti e due i conti, anche se uno è di un altro intestatario. Modificando un movimento, il vecchio importo non si conta due volte. Il saldo a oggi non comprende i movimenti con data futura.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Report: periodi «Mese solare» e «Anno solare».",
+          "details": "Tra i periodi già pronti dei Report, se il mese dell'intestatario non parte dal giorno 1: «Mese solare» va dal 1° alla fine del mese, «Anno solare» dal 1° gennaio al 31 dicembre. Le frecce, Confronto tra periodi, Mese per mese e i saldi seguono i mesi del calendario. Vale anche per un periodo di mesi interi scritto a mano.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Un importo troppo alto non si salva più.",
+          "details": "Nei movimenti, nei pianificati e nella wishlist un importo oltre un miliardo di euro, di solito un errore di battitura, viene rifiutato con un messaggio sotto il campo.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Il backup arriva su Google Drive anche uscendo dall'app con Home.",
+          "details": "Dopo una modifica, premendo Home il backup su Google Drive arriva in fondo anche se l'app non è più aperta. Prima Android la fermava dopo pochi secondi e il backup restava in attesa fino alla riapertura. Se il backup è arrivato ma la conferma si è persa, l'app riconosce il proprio backup e non segnala più un conflitto che non c'è.",
+          "devices": ["phone"]
+        },
+        {
+          "summary": "Torte più grandi e leggibili.",
+          "details": "Nelle torte dei Report i nomi delle categorie non stanno più intorno alle fette, dove si sovrapponevano: le righe sotto fanno da legenda e la torta occupa tutto lo spazio. Anche nelle Panoramiche di conti e categorie il foro al centro è in proporzione.",
+          "devices": ["phone"]
+        },
+        {
+          "summary": "Report: il pulsante + non copre più gli importi.",
+          "details": "Il + tondo in basso a destra non c'è più nei Report, dove nascondeva alcuni importi. Un movimento nuovo si crea dalla Dashboard o dai Movimenti.",
+          "devices": ["phone"]
+        },
+        {
+          "summary": "Grafici con sei mesi e messaggi di errore più leggibili.",
+          "details": "Nei grafici nel tempo, come Confronto tra periodi, sei etichette di mesi si inclinano invece di toccarsi. I messaggi di errore sotto i campi hanno un carattere piccolo, anche sotto l'importo.",
+          "devices": ["phone"]
+        }
+      ]
+    },
+    {
       "version": "1.0.6",
       "date": "2026-12-20",
       "changes": [

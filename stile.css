@@ -184,7 +184,6 @@ footer { padding-top: 16px; padding-bottom: 40px; color: var(--testo2); font-siz
   .app:has(.scopri) .testata { display: contents; }
   .app:has(.scopri) > *, .app .scopri { grid-column: 1 / -1; }
   .app .scopri { order: 9; width: 100%; margin-top: 12px; }
-  .app.budget .download .pulsante { padding-left: 12px; padding-right: 12px; }
 }
 
 /* Scelta Desktop/Mobile (senza JavaScript si vedono tutte e due le sezioni) */
@@ -330,17 +329,17 @@ html[data-vista="desktop"] #vista-mobile, html[data-vista="mobile"] #vista-deskt
   .voci button:hover { border-color: color-mix(in srgb, var(--accento) 55%, transparent); transform: translateY(-2px); }
   .voci button[aria-pressed="true"] { border-color: var(--accento); box-shadow: 0 10px 24px -14px var(--accento); }
 }
-/* La freccia del download, in un cerchio a destra: solo dove i due pulsanti della home restano affiancati */
-@media (min-width: 1081px) {
-  .download a.pulsante { padding-left: 20px; padding-right: 70px; }
-  .download a.pulsante::before, .download a.pulsante::after { content: ""; position: absolute; right: 16px; top: 50%; width: 36px; height: 36px; margin-top: -18px; }
-  .download a.pulsante::before { border-radius: 50%; background: color-mix(in srgb, var(--su-accento) 14%, transparent); }
-  .download a.pulsante::after {
-    background: var(--su-accento); transition: transform .18s;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 10v11m-5-5 5 5 5-5M12 26h12'/%3E%3C/svg%3E") center / contain no-repeat;
-  }
-  .download a.pulsante:hover::after { transform: translateY(2px); }
+/* Pulsanti di download: a sinistra l'emoji del sistema (Fluent Emoji di Microsoft, come nell'app), a destra la freccia in un cerchio */
+.download a.pulsante { position: relative; padding-left: 54px; padding-right: 50px; }
+.download a.pulsante::before, .download a.pulsante::after { content: ""; position: absolute; top: 50%; width: 32px; height: 32px; margin-top: -16px; }
+.download a.pulsante::before { left: 12px; background: center / contain no-repeat; }
+.download a.pulsante[href$=".apk"]::before { background-image: url("img/emoji-android.png"); }
+.download a.pulsante[href$=".exe"]::before { background-image: url("img/emoji-windows.png"); }
+.download a.pulsante::after {
+  right: 10px; background: var(--su-accento); transition: transform .18s;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='18' r='18' fill='%23000' fill-opacity='.14' stroke='none'/%3E%3Cpath d='M18 9.5v11.5m-5-5 5 5 5-5M12 26h12'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+.download a.pulsante:hover::after { transform: translateY(2px); }
 @media (prefers-reduced-motion: reduce) {
   .pulsante, .scelta button, .voci button, .download a.pulsante::after { transition: none; }
   .download a.pulsante:hover, .download a.pulsante:hover::after, .voci button:hover { transform: none; }
