@@ -1,0 +1,13 @@
+{
+    "version":  "1.0.8",
+    "windows":  {
+                    "url":  "https://github.com/fabcometti/fabcometti.github.io/releases/download/vulzbudget-1.0.8/VulzBudget-1.0.8-Setup.exe",
+                    "size":  66459662,
+                    "sha256":  "FF4FF055D2315324D0C953A9DC181A117673108BC18CFA4F4FD955EA118C862E"
+                },
+    "android":  {
+                    "url":  "https://github.com/fabcometti/fabcometti.github.io/releases/download/vulzbudget-1.0.8/VulzBudget-1.0.8.apk",
+                    "size":  48169172,
+                    "sha256":  "6097EB4BF8FFACD639920B087AEF0971852A9DC5F1546F8CBE9BA033DC38F23C"
+                }
+}

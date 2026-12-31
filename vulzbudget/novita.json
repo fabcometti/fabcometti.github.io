@@ -1,6 +1,27 @@
 {
   "versions": [
     {
+      "version": "1.0.8",
+      "date": "2026-12-31",
+      "changes": [
+        {
+          "summary": "L'app si accorge di una versione nuova e si aggiorna con un clic.",
+          "details": "Una volta al giorno l'app guarda sul sito se c'è una versione più recente e la propone con le novità di tutte le versioni saltate. «Aggiorna» la scarica, controlla che il file sia intero, salva una copia dei dati e la installa. Sul PC l'app si chiude e si riapre da sola; sul telefono Android chiede conferma, la prima volta anche il permesso di installare app, e alla fine l'app si riapre a mano. Senza il tuo sì non si scarica nulla.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Un aggiornamento rimandato resta a portata di mano.",
+          "details": "Con «Più tardi» la proposta non si riapre da sola per quella versione. Resta il pulsante «Aggiornamento disponibile»: sul PC in alto, accanto al «?», sul telefono in fondo ad Altro. Per cercare subito una versione nuova c'è «Controlla aggiornamenti» nelle Impostazioni.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "I dati di una versione più recente non si possono più rovinare per sbaglio.",
+          "details": "Se i dati su Google Drive sono stati salvati da una versione più recente, che quella installata non sa leggere, l'app non si apre e propone di aggiornarsi: così non li sostituisce con quelli vecchi. I dati del dispositivo restano al loro posto. Succede solo quando la versione nuova ha cambiato il modo di salvare o calcolare i dati; negli altri casi PC e telefono possono avere versioni diverse.",
+          "devices": ["pc", "phone"]
+        }
+      ]
+    },
+    {
       "version": "1.0.7",
       "date": "2026-12-31",
       "changes": [
