@@ -164,6 +164,9 @@ footer { padding-top: 16px; padding-bottom: 40px; color: var(--testo2); font-siz
 .app .scopri::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
 .app .download a.pulsante { position: relative; z-index: 1; }
 .app .download { margin-top: auto; margin-bottom: 0; }
+/* I due pulsanti di Vulz Budget si dividono la larghezza della scheda; se non ci stanno, uno sotto l'altro */
+.app.budget .download { width: 100%; }
+.app.budget .download li { flex: 1 1 0; white-space: nowrap; }
 .app:has(.scopri) { transition: border-color .2s; }
 .app:has(.scopri):hover { border-color: var(--accento); }
 .app:has(.scopri:hover) .scopri, .app:hover .scopri { background: var(--accento); color: var(--su-accento); }
@@ -181,6 +184,7 @@ footer { padding-top: 16px; padding-bottom: 40px; color: var(--testo2); font-siz
   .app:has(.scopri) .testata { display: contents; }
   .app:has(.scopri) > *, .app .scopri { grid-column: 1 / -1; }
   .app .scopri { order: 9; width: 100%; margin-top: 12px; }
+  .app.budget .download .pulsante { padding-left: 12px; padding-right: 12px; }
 }
 
 /* Scelta Desktop/Mobile (senza JavaScript si vedono tutte e due le sezioni) */
@@ -306,3 +310,38 @@ html[data-vista="desktop"] #vista-mobile, html[data-vista="mobile"] #vista-deskt
 .spiegazione[open] > summary::after { content: "\a0 meno"; }
 .spiegazione p { margin: 4px 0 6px; color: var(--testo2); font-size: .9375rem; }
 .precedenti > summary { margin: 18px 0 14px; color: var(--accento); font-weight: 600; }
+
+/* Pulsanti sugli schermi larghi: rilievo come le targhette dei titoli, e una risposta al passaggio del mouse */
+@media (min-width: 801px) {
+  .pulsante, .scelta button, .voci button { transition: background-color .18s, border-color .18s, color .18s, box-shadow .18s, transform .18s, filter .18s; }
+  .pulsante:not(.attesa, .scopri), .scelta button[aria-pressed="true"] {
+    background: linear-gradient(color-mix(in srgb, var(--accento) 84%, #fff), color-mix(in srgb, var(--accento) 92%, #000));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 8px 20px -10px color-mix(in srgb, var(--accento) 80%, transparent);
+  }
+  .download .pulsante { padding-top: 12px; padding-bottom: 12px; }
+  .download a.pulsante { position: relative; }
+  .download a.pulsante:hover {
+    transform: translateY(-2px); filter: brightness(1.06);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), 0 14px 28px -10px color-mix(in srgb, var(--accento) 90%, transparent);
+  }
+  .download a.pulsante:active { transform: none; filter: brightness(.95); }
+  .pulsante.attesa { background: color-mix(in srgb, var(--accento) 7%, transparent); box-shadow: none; outline: 1px dashed color-mix(in srgb, var(--accento) 45%, transparent); outline-offset: -1px; }
+  .pulsante.scopri { background: color-mix(in srgb, var(--accento) 12%, transparent); box-shadow: inset 0 0 0 1.5px var(--accento); }
+  .voci button:hover { border-color: color-mix(in srgb, var(--accento) 55%, transparent); transform: translateY(-2px); }
+  .voci button[aria-pressed="true"] { border-color: var(--accento); box-shadow: 0 10px 24px -14px var(--accento); }
+}
+/* La freccia del download, in un cerchio a destra: solo dove i due pulsanti della home restano affiancati */
+@media (min-width: 1081px) {
+  .download a.pulsante { padding-left: 20px; padding-right: 70px; }
+  .download a.pulsante::before, .download a.pulsante::after { content: ""; position: absolute; right: 16px; top: 50%; width: 36px; height: 36px; margin-top: -18px; }
+  .download a.pulsante::before { border-radius: 50%; background: color-mix(in srgb, var(--su-accento) 14%, transparent); }
+  .download a.pulsante::after {
+    background: var(--su-accento); transition: transform .18s;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 10v11m-5-5 5 5 5-5M12 26h12'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .download a.pulsante:hover::after { transform: translateY(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulsante, .scelta button, .voci button, .download a.pulsante::after { transition: none; }
+  .download a.pulsante:hover, .download a.pulsante:hover::after, .voci button:hover { transform: none; }
+}
