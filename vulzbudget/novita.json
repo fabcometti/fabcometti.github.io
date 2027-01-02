@@ -1,6 +1,52 @@
 {
   "versions": [
     {
+      "version": "1.0.9",
+      "date": "2027-01-02",
+      "changes": [
+        {
+          "summary": "Finestra stretta: comandi, filtri e totali di Movimenti e Report non sono più tagliati.",
+          "details": "Nei Movimenti i pulsanti delle azioni non coprono più Giorni / Mesi, la ricerca ha una riga sua con i filtri sotto e i totali si leggono interi. Nei Report le frecce con il periodo e le caselle Normali, Trasferimenti e Rettifiche vanno a capo se manca spazio, e nei Flussi i pulsanti dello zoom non tagliano più il riepilogo. Con una finestra larga non cambia nulla.",
+          "devices": ["pc"]
+        },
+        {
+          "summary": "Report: cambiando il giorno di inizio del mese, il periodo si aggiorna subito.",
+          "details": "Se nella scheda dell'intestatario cambi il giorno in cui comincia il mese, nei Report i periodi già pronti, come «Ultimi 12 mesi», si ricalcolano sui mesi nuovi e Mese pianificato torna al mese in corso. Le date scritte a mano restano quelle.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Un importo troppo alto non si salva più nemmeno in budget, obiettivi e spesa libera.",
+          "details": "Il limite di un miliardo di euro, che c'era già per movimenti, pianificati e wishlist, vale ora anche qui: un importo più alto, di solito un errore di battitura, viene rifiutato con un messaggio sotto il campo.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Flussi: gli importi ai lati si leggono interi.",
+          "details": "Lo spazio ai lati del diagramma si adatta all'importo più lungo, che prima poteva restare tagliato. Se manca spazio si accorciano i nomi, non gli importi.",
+          "devices": ["pc", "phone"]
+        },
+        {
+          "summary": "Flussi: niente più barre di scorrimento quando non servono.",
+          "details": "Dopo aver rimpicciolito la finestra, o tornando al 100% con «Adatta», le barre di scorrimento potevano restare e coprire il bordo del diagramma. Ora compaiono solo con lo zoom, e nell'angolo tra le due barre non c'è più un quadratino bianco.",
+          "devices": ["pc"]
+        },
+        {
+          "summary": "Gli errori nelle schede si vedono meglio.",
+          "details": "Il messaggio sotto un campo sbagliato e il bordo del campo sono in rosso. Se il messaggio compare mentre scrivi, la scheda sale quanto basta per mostrarlo sopra la tastiera.",
+          "devices": ["phone"]
+        },
+        {
+          "summary": "Una scheda non modificata si chiude senza chiedere conferma.",
+          "details": "Aprendo la scheda di un intestatario, di un conto o di una categoria e chiudendola senza cambiare nulla, l'app non chiede più «Annullare le modifiche?». Nelle stesse schede un Colore non scelto mostra «Nessuno» invece di un campo vuoto.",
+          "devices": ["phone"]
+        },
+        {
+          "summary": "Testi e linee più leggibili.",
+          "details": "Nella Panoramica di un conto i nomi dei mesi sotto il grafico sono inclinati e non si toccano più. Nei Movimenti «Accantonato» sta su una riga anche su uno schermo stretto. Nelle Categorie la linea laterale delle sottocategorie si vede meglio nel tema giorno.",
+          "devices": ["phone"]
+        }
+      ]
+    },
+    {
       "version": "1.0.8",
       "date": "2026-12-31",
       "changes": [

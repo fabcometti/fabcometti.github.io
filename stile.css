@@ -171,11 +171,11 @@ footer { padding-top: 16px; padding-bottom: 40px; color: var(--testo2); font-siz
 .app:has(.scopri):hover { border-color: var(--accento); }
 .app:has(.scopri:hover) .scopri, .app:hover .scopri { background: var(--accento); color: var(--su-accento); }
 .app .testata + p { margin-bottom: 20px; }
+/* Due schede affiancate qui sarebbero troppo strette: «Scopri di più» non starebbe accanto al nome */
 @media (max-width: 1080px) {
-  .app .testata { flex-wrap: wrap; }
+  .app-elenco { grid-template-columns: 1fr; }
 }
 @media (max-width: 800px) {
-  .app .testata { flex-wrap: nowrap; }
   .app .scopri { display: block; width: auto; }
 }
 @media (max-width: 620px) {
